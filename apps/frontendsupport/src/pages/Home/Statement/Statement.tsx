@@ -62,3 +62,22 @@ export function GoalStatement(): JSX.Element {
     </section>
   );
 }
+
+export function GuardStatement(): JSX.Element {
+  return (
+    <section className={cs(styles.statement, styles.guard)}>
+      <Row>
+        <span className={cs(it, styles.slide)}>I leave</span>
+      </Row>
+      <Row>
+        <span className={cs(styles.slide, styles.key)}>guardrails.</span>
+      </Row>
+      <Row>
+        <span className={cs(it, styles.slide)}>It can&apos;t</span>
+      </Row>
+      <Row>
+        <span className={cs(styles.slide, styles.key)}>slip back.</span>
+      </Row>
+    </section>
+  );
+}

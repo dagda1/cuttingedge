@@ -38,7 +38,7 @@ export const dash = style({
 export const steps = style({
   display: 'grid',
   gridTemplateColumns: 'repeat(3, 1fr)',
-  padding: `7vw ${gutter} 12vw`,
+  padding: `7vw ${gutter} 9vw`,
   gap: '3vw',
   '@media': {
     [mobile]: { gridTemplateColumns: '1fr' },
@@ -79,6 +79,10 @@ export const stepTitle = style({
   '@media': {
     [mobile]: { fontSize: vars.displaySize.xlarge },
   },
+});
+
+export const keyTitle = style({
+  color: vars.foregroundColor.positive,
 });
 
 export const stepText = style([

@@ -67,22 +67,42 @@ export const copyHead = style({
 });
 
 export const countTile = style({
-  display: 'grid',
-  placeItems: 'center',
-  background: vars.foregroundColor.positive,
-  color: vars.backgroundColor.inverse,
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  paddingBottom: '.16em',
 });
 
 export const countValue = style({
   fontSize: '.2em',
   fontWeight: 500,
   letterSpacing: '-0.04em',
+  lineHeight: 1,
+  color: vars.foregroundColor.positive,
 });
 
 export const countLabel = style({
-  inset: 'auto 0 .7em 0',
-  padding: 0,
+  position: 'static',
+  padding: '.5em 0 0',
   textAlign: 'center',
+});
+
+export const countStrip = style({
+  position: 'absolute',
+  left: 0,
+  right: 0,
+  bottom: 0,
+  fontSize: '.068em',
+  fontStyle: 'normal',
+  fontWeight: 500,
+  lineHeight: 1,
+  padding: '.65em 0 .7em',
+  textAlign: 'center',
+  textTransform: 'uppercase',
+  letterSpacing: '.06em',
+  background: vars.foregroundColor.promote,
+  color: vars.backgroundColor.inverse,
 });
 
 export const slowValue = style({

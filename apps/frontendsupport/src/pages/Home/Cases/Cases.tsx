@@ -1,15 +1,16 @@
 import cs from 'classnames';
+import type { ReactNode } from 'react';
 
 import { useInView } from '~/design/useInView';
 
 import * as styles from './Cases.css';
 
-interface CaseStudy {
+export interface CaseStudy {
   title: string;
   text: string;
   file: string;
   status: string;
-  source: string;
+  source: ReactNode;
   note: string;
 }
 
@@ -54,13 +55,14 @@ const cases: readonly CaseStudy[] = [
 interface CaseProps {
   study: CaseStudy;
   position: string;
+  outcome?: 'passed' | 'blocked';
 }
 
-function Case({ study, position }: CaseProps): JSX.Element {
+export function Case({ study, position, outcome = 'passed' }: CaseProps): JSX.Element {
   const [ref, inView] = useInView<HTMLElement>(0.25);
 
   return (
-    <article ref={ref} className={cs(styles.item, { [styles.itemIn]: inView })}>
+    <article ref={ref} className={cs(styles.item, styles[outcome], { [styles.itemIn]: inView })}>
       <div>
         <span className={styles.index}>{position}</span>
         <h3 className={styles.title}>{study.title}</h3>
