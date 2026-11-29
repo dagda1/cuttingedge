@@ -7,7 +7,7 @@ minimumReleaseAge: 0
 publicHoistPattern:
   - "@types/*"
 
-injectWorkspacePackages: true
+injectWorkspacePackages: false
 strictStorePkgContentCheck: false
 forceLegacyDeploy: true
 
