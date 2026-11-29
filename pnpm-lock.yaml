@@ -3,7 +3,6 @@ lockfileVersion: '9.0'
 settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
-  injectWorkspacePackages: true
 
 overrides:
   '@types/react': 19.2.15
@@ -201,13 +200,13 @@ importers:
         version: link:../../packages/component-library
       '@cutting/devtools':
         specifier: workspace:*
-        version: file:packages/devtools(@types/node@26.6.11)(eslint@8.57.1(supports-color@5.5.0))(express@5.3.0(supports-color@5.5.0))(puppeteer@25.19.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(rollup@4.68.7)(serve-static@2.2.1(supports-color@5.5.0))(supports-color@5.5.0)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
+        version: link:../../packages/devtools
       '@cutting/hooks':
         specifier: workspace:*
         version: link:../../packages/hooks
       '@cutting/markdown':
         specifier: workspace:*
-        version: file:packages/markdown(@types/three@0.187.0)(supports-color@5.5.0)(three@0.187.0)
+        version: link:../../packages/markdown
       '@cutting/react-hook-form-components':
         specifier: workspace:*
         version: link:../../packages/react-hook-form-components
@@ -518,7 +517,7 @@ importers:
     devDependencies:
       '@cutting/devtools':
         specifier: workspace:*
-        version: file:packages/devtools(@types/node@26.6.11)(eslint@8.57.1(supports-color@7.2.0))(express@5.3.0(supports-color@7.2.0))(puppeteer@25.19.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(rollup@4.68.7)(serve-static@2.2.1(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
+        version: link:../../packages/devtools
       '@cutting/tsconfig':
         specifier: workspace:*
         version: link:../../packages/tsconfig
@@ -533,7 +532,7 @@ importers:
         version: 3.1.1(@types/react@19.2.15)(react@19.2.6)
       '@mdx-js/rollup':
         specifier: 3.1.1
-        version: 3.1.1(rollup@4.68.7)(supports-color@7.2.0)
+        version: 3.1.1(rollup@2.80.0)(supports-color@7.2.0)
       '@testing-library/react':
         specifier: 16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -656,7 +655,7 @@ importers:
         version: 0.4.142(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
       vite-plugin-svgr:
         specifier: 5.2.0
-        version: 5.2.0(rollup@4.68.7)(supports-color@7.2.0)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
+        version: 5.2.0(rollup@2.80.0)(supports-color@7.2.0)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
 
   packages/assert: {}
 
@@ -1484,34 +1483,8 @@ packages:
     peerDependencies:
       commander: ~15.1.0
 
-  '@cutting/assert@file:packages/assert':
-    resolution: {directory: packages/assert, type: directory}
-
-  '@cutting/devtools@file:packages/devtools':
-    resolution: {directory: packages/devtools, type: directory}
-    hasBin: true
-    peerDependencies:
-      express: '*'
-      puppeteer: '*'
-      react: 19.2.6
-      react-dom: 19.2.6
-      serve-static: '*'
-    peerDependenciesMeta:
-      express:
-        optional: true
-      puppeteer:
-        optional: true
-      serve-static:
-        optional: true
-
-  '@cutting/markdown@file:packages/markdown':
-    resolution: {directory: packages/markdown, type: directory}
-
   '@cutting/rollup-plugin-md@0.5.0':
     resolution: {integrity: sha512-TNFEveA0I/nPG4CGO41HLVWKvkVAyVI4gpaByyHiBVA2XrpwhVfAvjZxQm7nJP6SqrHMncsI/EdIa+LYN5zHDQ==}
-
-  '@cutting/util@file:packages/util':
-    resolution: {directory: packages/util, type: directory}
 
   '@definitelytyped/header-parser@0.2.35':
     resolution: {integrity: sha512-Jlrt3/pzy+8ke7/G3UOhO+3AuAtO8h7hxfPYXyjc6/oDXS3yNuEbQxBRTawD1LPnigVIV/zIoJBtQO88aavQBA==}
@@ -3983,9 +3956,6 @@ packages:
 
   '@types/node@26.6.11':
     resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
-
-  '@types/node@26.6.6':
-    resolution: {integrity: sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog==}
 
   '@types/normalize-package-data@2.4.4':
     resolution: {integrity: sha512-37i+OaWTh9qeK4LSHPsyRC7NahnGotNuZvjLSgcPzblpHB3rrCJxAOgI5gCdKm7coonsaX1Of0ILiTcnZjbfxA==}
@@ -10025,166 +9995,11 @@ snapshots:
     dependencies:
       commander: 15.1.0
 
-  '@cutting/assert@file:packages/assert': {}
-
-  '@cutting/devtools@file:packages/devtools(@types/node@26.6.11)(eslint@8.57.1(supports-color@5.5.0))(express@5.3.0(supports-color@5.5.0))(puppeteer@25.19.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(rollup@4.68.7)(serve-static@2.2.1(supports-color@5.5.0))(supports-color@5.5.0)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))':
-    dependencies:
-      '@cutting/rollup-plugin-md': 0.5.0
-      '@rbnlffl/rollup-plugin-eslint': 6.0.0(eslint@8.57.1(supports-color@5.5.0))(rollup@4.68.7)
-      '@rollup/pluginutils': 5.5.1(rollup@4.68.7)
-      '@testing-library/dom': 10.4.2
-      '@types/bluebird': 3.5.42
-      '@vanilla-extract/esbuild-plugin': 2.3.22(esbuild@0.28.2)(supports-color@5.5.0)
-      assert-ts: 0.3.4
-      autoprefixer: 10.7.1(postcss@8.5.34)
-      browserslist: 4.29.6
-      chalk: 6.0.1
-      commander: 15.1.0
-      copy: 0.3.2
-      core-js: 3.51.0
-      cross-env: 10.1.0
-      cross-fetch: 4.1.0
-      dotenv: 18.0.10
-      esbuild: 0.28.2
-      fs-extra: 11.4.1
-      inquirer: 14.3.1(@types/node@26.6.11)
-      papaparse: 5.7.1
-      postcss: 8.5.34
-      postcss-import: 17.0.1(postcss@8.5.34)
-      postcss-url: 10.1.4(postcss@8.5.34)
-      raf: 3.4.1
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-      rolldown: 1.3.4
-      rolldown-plugin-dts: 0.30.2(oxc-resolver@11.21.2)(rolldown@1.3.4)(typescript@7.0.2)
-      rollup-plugin-analyzer: 4.0.0
-      rollup-plugin-inject-process-env: 1.3.1
-      rollup-plugin-node-externals: 9.0.3(rollup@4.68.7)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
-      rollup-plugin-postcss: 4.0.2(postcss@8.5.34)
-      rollup-plugin-svgo: 2.0.0
-      tsx: 4.23.15
-      validate-npm-package-name: 8.0.0
-    optionalDependencies:
-      express: 5.3.0(supports-color@5.5.0)
-      puppeteer: 25.19.0
-      serve-static: 2.2.1(supports-color@5.5.0)
-    transitivePeerDependencies:
-      - '@types/node'
-      - '@volar/typescript'
-      - '@vue/language-core'
-      - '@yuku-toolchain/wasm'
-      - babel-plugin-macros
-      - encoding
-      - eslint
-      - oxc-resolver
-      - rollup
-      - supports-color
-      - ts-node
-      - tsrs
-      - typescript
-      - vite
-      - vue-tsc
-
-  '@cutting/devtools@file:packages/devtools(@types/node@26.6.11)(eslint@8.57.1(supports-color@7.2.0))(express@5.3.0(supports-color@7.2.0))(puppeteer@25.19.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(rollup@4.68.7)(serve-static@2.2.1(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))':
-    dependencies:
-      '@cutting/rollup-plugin-md': 0.5.0
-      '@rbnlffl/rollup-plugin-eslint': 6.0.0(eslint@8.57.1(supports-color@7.2.0))(rollup@4.68.7)
-      '@rollup/pluginutils': 5.5.1(rollup@4.68.7)
-      '@testing-library/dom': 10.4.2
-      '@types/bluebird': 3.5.42
-      '@vanilla-extract/esbuild-plugin': 2.3.22(esbuild@0.28.2)(supports-color@7.2.0)
-      assert-ts: 0.3.4
-      autoprefixer: 10.7.1(postcss@8.5.34)
-      browserslist: 4.29.6
-      chalk: 6.0.1
-      commander: 15.1.0
-      copy: 0.3.2
-      core-js: 3.51.0
-      cross-env: 10.1.0
-      cross-fetch: 4.1.0
-      dotenv: 18.0.10
-      esbuild: 0.28.2
-      fs-extra: 11.4.1
-      inquirer: 14.3.1(@types/node@26.6.11)
-      papaparse: 5.7.1
-      postcss: 8.5.34
-      postcss-import: 17.0.1(postcss@8.5.34)
-      postcss-url: 10.1.4(postcss@8.5.34)
-      raf: 3.4.1
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-      rolldown: 1.3.4
-      rolldown-plugin-dts: 0.30.2(oxc-resolver@11.21.2)(rolldown@1.3.4)(typescript@7.0.2)
-      rollup-plugin-analyzer: 4.0.0
-      rollup-plugin-inject-process-env: 1.3.1
-      rollup-plugin-node-externals: 9.0.3(rollup@4.68.7)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
-      rollup-plugin-postcss: 4.0.2(postcss@8.5.34)
-      rollup-plugin-svgo: 2.0.0
-      tsx: 4.23.15
-      validate-npm-package-name: 8.0.0
-    optionalDependencies:
-      express: 5.3.0(supports-color@7.2.0)
-      puppeteer: 25.19.0
-      serve-static: 2.2.1(supports-color@7.2.0)
-    transitivePeerDependencies:
-      - '@types/node'
-      - '@volar/typescript'
-      - '@vue/language-core'
-      - '@yuku-toolchain/wasm'
-      - babel-plugin-macros
-      - encoding
-      - eslint
-      - oxc-resolver
-      - rollup
-      - supports-color
-      - ts-node
-      - tsrs
-      - typescript
-      - vite
-      - vue-tsc
-
-  '@cutting/markdown@file:packages/markdown(@types/three@0.187.0)(supports-color@5.5.0)(three@0.187.0)':
-    dependencies:
-      '@cutting/assert': file:packages/assert
-      '@cutting/util': file:packages/util
-      esbuild: 0.28.2
-      format: 1.0.1
-      front-matter: 4.0.2
-      github-slugger: 2.0.0
-      hast-util-to-html: 9.0.7
-      image-size: 2.2.0
-      js-yaml: 5.5.0
-      katex: 0.19.1
-      maath: 0.10.8(@types/three@0.187.0)(three@0.187.0)
-      mdast-util-to-markdown: 2.2.5
-      mdx-bundler: 10.1.1(esbuild@0.28.2)(supports-color@5.5.0)
-      reading-time: 1.5.0
-      refractor: 5.0.0
-      rehype-autolink-headings: 7.1.0
-      rehype-mathjax: 7.1.0
-      rehype-preset-minify: 7.0.1
-      rehype-prism-plus: 2.0.2
-      rehype-raw: 7.0.0
-      rehype-slug: 6.0.0
-      remark-breaks: 4.0.0
-      remark-gfm: 4.0.1(supports-color@5.5.0)
-      remark-inline-code-language: 1.0.1
-      remark-math: 6.0.0(supports-color@5.5.0)
-      unist-util-visit: 5.2.0
-    transitivePeerDependencies:
-      - '@types/three'
-      - supports-color
-      - three
-
   '@cutting/rollup-plugin-md@0.5.0':
     dependencies:
       '@rollup/pluginutils': 4.2.1
       marked: 2.1.3
       rollup: 2.80.0
-
-  '@cutting/util@file:packages/util':
-    dependencies:
-      '@cutting/assert': file:packages/assert
 
   '@definitelytyped/header-parser@0.2.35(bare-buffer@3.7.3)(supports-color@7.2.0)':
     dependencies:
@@ -10202,7 +10017,7 @@ snapshots:
 
   '@definitelytyped/utils@0.2.0(bare-buffer@3.7.3)(supports-color@7.2.0)':
     dependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.11
       libnpmpublish: 12.0.1(supports-color@7.2.0)
       npm-registry-fetch: 20.0.1(supports-color@7.2.0)
       semver: 7.8.6
@@ -10439,11 +10254,6 @@ snapshots:
       eslint: 10.15.0(supports-color@7.2.0)
       eslint-visitor-keys: 3.4.3
 
-  '@eslint-community/eslint-utils@4.10.1(eslint@8.57.1(supports-color@5.5.0))':
-    dependencies:
-      eslint: 8.57.1(supports-color@5.5.0)
-      eslint-visitor-keys: 3.4.3
-
   '@eslint-community/eslint-utils@4.10.1(eslint@8.57.1(supports-color@7.2.0))':
     dependencies:
       eslint: 8.57.1(supports-color@7.2.0)
@@ -10466,20 +10276,6 @@ snapshots:
   '@eslint/core@1.2.1':
     dependencies:
       '@types/json-schema': 7.0.15
-
-  '@eslint/eslintrc@2.1.4(supports-color@5.5.0)':
-    dependencies:
-      ajv: 6.15.0
-      debug: 4.4.3(supports-color@5.5.0)
-      espree: 9.6.1
-      globals: 13.24.0
-      ignore: 5.3.2
-      import-fresh: 3.3.1
-      js-yaml: 4.3.2
-      minimatch: 3.1.5
-      strip-json-comments: 3.1.1
-    transitivePeerDependencies:
-      - supports-color
 
   '@eslint/eslintrc@2.1.4(supports-color@7.2.0)':
     dependencies:
@@ -10590,14 +10386,6 @@ snapshots:
       '@humanwhocodes/retry': 0.4.3
 
   '@humanfs/types@0.15.0': {}
-
-  '@humanwhocodes/config-array@0.13.0(supports-color@5.5.0)':
-    dependencies:
-      '@humanwhocodes/object-schema': 2.0.3
-      debug: 4.4.3(supports-color@5.5.0)
-      minimatch: 3.1.5
-    transitivePeerDependencies:
-      - supports-color
 
   '@humanwhocodes/config-array@0.13.0(supports-color@7.2.0)':
     dependencies:
@@ -10897,11 +10685,11 @@ snapshots:
       '@types/react': 19.2.15
       react: 19.2.6
 
-  '@mdx-js/rollup@3.1.1(rollup@4.68.7)(supports-color@7.2.0)':
+  '@mdx-js/rollup@3.1.1(rollup@2.80.0)(supports-color@7.2.0)':
     dependencies:
       '@mdx-js/mdx': 3.1.1(supports-color@7.2.0)
-      '@rollup/pluginutils': 5.5.1(rollup@4.68.7)
-      rollup: 4.68.7
+      '@rollup/pluginutils': 5.5.1(rollup@2.80.0)
+      rollup: 2.80.0
       source-map: 0.7.6
       vfile: 6.0.3
     transitivePeerDependencies:
@@ -11540,12 +11328,6 @@ snapshots:
       modern-tar: 0.8.6
       yargs: 18.2.0
 
-  '@rbnlffl/rollup-plugin-eslint@6.0.0(eslint@8.57.1(supports-color@5.5.0))(rollup@4.68.7)':
-    dependencies:
-      '@rollup/pluginutils': 5.5.1(rollup@4.68.7)
-      eslint: 8.57.1(supports-color@5.5.0)
-      rollup: 4.68.7
-
   '@rbnlffl/rollup-plugin-eslint@6.0.0(eslint@8.57.1(supports-color@7.2.0))(rollup@4.68.7)':
     dependencies:
       '@rollup/pluginutils': 5.5.1(rollup@4.68.7)
@@ -11670,6 +11452,14 @@ snapshots:
     dependencies:
       estree-walker: 2.0.2
       picomatch: 2.3.2
+
+  '@rollup/pluginutils@5.5.1(rollup@2.80.0)':
+    dependencies:
+      '@types/estree': 1.0.10
+      estree-walker: 2.0.2
+      picomatch: 4.0.7
+    optionalDependencies:
+      rollup: 2.80.0
 
   '@rollup/pluginutils@5.5.1(rollup@4.68.7)':
     dependencies:
@@ -12353,10 +12143,6 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
-  '@types/node@26.6.6':
-    dependencies:
-      undici-types: 8.9.0
-
   '@types/normalize-package-data@2.4.4': {}
 
   '@types/papaparse@5.5.2':
@@ -12657,15 +12443,6 @@ snapshots:
   '@vanilla-extract/dynamic@2.1.5':
     dependencies:
       '@vanilla-extract/private': 1.0.9
-
-  '@vanilla-extract/esbuild-plugin@2.3.22(esbuild@0.28.2)(supports-color@5.5.0)':
-    dependencies:
-      '@vanilla-extract/integration': 8.0.11(supports-color@5.5.0)
-    optionalDependencies:
-      esbuild: 0.28.2
-    transitivePeerDependencies:
-      - babel-plugin-macros
-      - supports-color
 
   '@vanilla-extract/esbuild-plugin@2.3.22(esbuild@0.28.2)(supports-color@7.2.0)':
     dependencies:
@@ -14243,49 +14020,6 @@ snapshots:
       minimatch: 11.0.9
       natural-compare: 1.4.0
       optionator: 0.9.4
-    transitivePeerDependencies:
-      - supports-color
-
-  eslint@8.57.1(supports-color@5.5.0):
-    dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@8.57.1(supports-color@5.5.0))
-      '@eslint-community/regexpp': 4.12.3
-      '@eslint/eslintrc': 2.1.4(supports-color@5.5.0)
-      '@eslint/js': 8.57.1
-      '@humanwhocodes/config-array': 0.13.0(supports-color@5.5.0)
-      '@humanwhocodes/module-importer': 1.0.1
-      '@nodelib/fs.walk': 1.2.8
-      '@ungap/structured-clone': 1.4.0
-      ajv: 6.15.0
-      chalk: 4.1.2
-      cross-spawn: 7.0.6
-      debug: 4.4.3(supports-color@5.5.0)
-      doctrine: 3.0.0
-      escape-string-regexp: 4.0.0
-      eslint-scope: 7.2.2
-      eslint-visitor-keys: 3.4.3
-      espree: 9.6.1
-      esquery: 1.7.0
-      esutils: 2.0.3
-      fast-deep-equal: 3.1.3
-      file-entry-cache: 6.0.1
-      find-up: 5.0.0
-      glob-parent: 6.0.2
-      globals: 13.24.0
-      graphemer: 1.4.0
-      ignore: 5.3.2
-      imurmurhash: 0.1.4
-      is-glob: 4.0.3
-      is-path-inside: 3.0.3
-      js-yaml: 4.3.2
-      json-stable-stringify-without-jsonify: 1.0.1
-      levn: 0.4.1
-      lodash.merge: 4.6.2
-      minimatch: 3.1.5
-      natural-compare: 1.4.0
-      optionator: 0.9.4
-      strip-ansi: 6.0.1
-      text-table: 0.2.0
     transitivePeerDependencies:
       - supports-color
 
@@ -19276,9 +19010,9 @@ snapshots:
       source-map-support: 0.5.21
       vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)
 
-  vite-plugin-svgr@5.2.0(rollup@4.68.7)(supports-color@7.2.0)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)):
+  vite-plugin-svgr@5.2.0(rollup@2.80.0)(supports-color@7.2.0)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)):
     dependencies:
-      '@rollup/pluginutils': 5.5.1(rollup@4.68.7)
+      '@rollup/pluginutils': 5.5.1(rollup@2.80.0)
       '@svgr/core': 8.1.0(supports-color@7.2.0)(typescript@7.0.2)
       '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(supports-color@7.2.0)(typescript@7.0.2))(supports-color@7.2.0)
       vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)
