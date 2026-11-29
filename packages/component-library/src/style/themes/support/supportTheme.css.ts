@@ -19,6 +19,7 @@ globalStyle(`[data-theme="dark"] ${supportTheme}`, {
     [vars.foregroundColor.h2]: darkScheme.foreground.h2,
     [vars.foregroundColor.h3]: darkScheme.foreground.h3,
     [vars.foregroundColor.h4]: darkScheme.foreground.h4,
+    [vars.foregroundColor.pass]: darkScheme.foreground.pass,
     [vars.backgroundColor.body]: darkScheme.background,
     [vars.borderColor.standard]: darkScheme.border,
     [vars.borderColor.neutralLight]: darkScheme.border,

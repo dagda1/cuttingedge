@@ -1,28 +1,18 @@
-import { Box, Heading, Stack } from '@cutting/component-library';
+import { PageTitle } from '~/design/PageTitle';
+import * as styles from '~/design/pageTitle.css';
 
-import * as styles from './Contact.css';
 import { ContactButtons } from './ContactButtons';
 
 export function Contact(): JSX.Element {
   return (
-    <Box
-      paddingBottom="xxxlarge"
-      marginBottom="xxxlarge"
-      display="flex"
-      justifyContent="center"
-      flexDirection="column"
-      width="full"
-      height="full"
-      position="relative"
-      zIndex="dropdown"
-    >
-      <Stack space="large" align="center">
-        <Heading level="1">Let&apos;s Talk</Heading>
-        <Heading level="2">I can help</Heading>
-        <Box className={styles.container}>
-          <ContactButtons />
-        </Box>
-      </Stack>
-    </Box>
+    <section className={styles.centered}>
+      <PageTitle lead="Let's" rest="talk" />
+      <div className={styles.actions}>
+        <ContactButtons justify="center" />
+      </div>
+      <div className={styles.foot}>
+        <p className={styles.footText}>A clean codebase, so your AI writes clean code. Start with a free call.</p>
+      </div>
+    </section>
   );
 }

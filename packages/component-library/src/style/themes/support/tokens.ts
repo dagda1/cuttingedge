@@ -36,7 +36,6 @@ export const tokens: DeepPartial<Tokens> = {
       muted: fixed.muted,
       faint: fixed.faint,
       inverse: fixed.white,
-      pass: fixed.pass,
     },
     background: {
       body: light.ground,

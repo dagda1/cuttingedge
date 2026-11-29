@@ -32,6 +32,8 @@ export const problem = style({
     '&:nth-child(2)': { transitionDelay: '.26s' },
     '&:nth-child(3)': { transitionDelay: '.52s' },
     '&:nth-child(4)': { transitionDelay: '.78s' },
+    '&:nth-child(5)': { transitionDelay: '1.04s' },
+    '&:nth-child(6)': { transitionDelay: '1.3s' },
   },
   '@media': {
     [reducedMotion]: { opacity: 1 },

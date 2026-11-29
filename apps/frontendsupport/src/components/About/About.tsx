@@ -1,15 +1,18 @@
 import { Box, Heading, List, PageBlock, Stack, Text, TextLink } from '@cutting/component-library';
 
+import { PageTitle } from '~/design/PageTitle';
+import * as styles from '~/design/pageTitle.css';
+
 import { ContactButtons } from '../Contact/ContactButtons';
 import { LazyLoadedImage } from '../LazyLoadedImage/LazyLoadedImage';
 
 export function About(): JSX.Element {
   return (
-    <Box display="flex" justifyContent="center">
-      <PageBlock>
-        <Box component="section">
+    <section>
+      <PageTitle lead="Frontend" rest="first" />
+      <Box display="flex" justifyContent="center" className={styles.body}>
+        <PageBlock>
           <Stack space="large">
-            <Heading level="1">Frontend First</Heading>
             <Box>
               <LazyLoadedImage
                 src="https://res.cloudinary.com/ddospxsc8/image/upload/v1690230987/me_voddxj.png"
@@ -75,11 +78,11 @@ export function About(): JSX.Element {
               </Text>
             </List>
           </Stack>
-        </Box>
-        <Box marginTop="large">
-          <ContactButtons justify="center" />
-        </Box>
-      </PageBlock>
-    </Box>
+        </PageBlock>
+      </Box>
+      <div className={styles.actions}>
+        <ContactButtons justify="center" />
+      </div>
+    </section>
   );
 }
