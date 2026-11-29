@@ -1,13 +1,14 @@
 import { vars } from '@cutting/component-library';
 import { style } from '@vanilla-extract/css';
 
+import { gutter } from '~/design/layout';
 import { mobile, reducedMotion } from '~/design/media';
 import { ease } from '~/design/motion.css';
 import { loaded } from '~/design/SitePage.css';
 import { textSize } from '~/design/textSize';
 
 export const head = style({
-  padding: '11vw 2.6vw 5vw',
+  padding: `11vw ${gutter} 5vw`,
   fontWeight: 300,
   fontSize: vars.displaySize.xxxlarge,
   lineHeight: 0.9,
@@ -45,7 +46,7 @@ export const headText = style({
 });
 
 export const count = style({
-  padding: '0 2.6vw 1.6vw',
+  padding: `0 ${gutter} 1.6vw`,
   display: 'flex',
   justifyContent: 'space-between',
 });
@@ -55,7 +56,7 @@ export const row = style({
   gridTemplateColumns: '9vw 1fr 22vw 5vw',
   gap: '2vw',
   alignItems: 'baseline',
-  padding: '3.2vw 2.6vw 3.4vw',
+  padding: `3.2vw ${gutter} 3.4vw`,
   borderTop: `1px solid ${vars.borderColor.standard}`,
   position: 'relative',
   isolation: 'isolate',

@@ -16,6 +16,7 @@ import { contactFormProps } from './constants';
 import { SiteFooter } from './design/SiteFooter';
 import { SitePage } from './design/SitePage';
 import Home from './routes/_index';
+import NotFound from './routes/not-found';
 import Testimonials from './routes/testimonials';
 
 const About = lazy(() => import('./routes/about'));
@@ -90,6 +91,7 @@ export function MainRoutes(): React.JSX.Element {
                 </Suspense>
               }
             />
+            <Route path="*" element={<NotFound />} />
           </Routes>
           <SiteFooter />
         </SitePage>

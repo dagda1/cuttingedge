@@ -1,17 +1,18 @@
 import { vars } from '@cutting/component-library';
 import { style } from '@vanilla-extract/css';
 
+import { gutter } from '~/design/layout';
 import { mobile, reducedMotion } from '~/design/media';
 
 export const problems = style({
-  padding: '6vw 2.6vw 14vw 36.5vw',
+  padding: `6vw ${gutter} 14vw 36.5vw`,
   fontSize: vars.fluidSize.small,
   lineHeight: 1.22,
   letterSpacing: '-0.02em',
   fontWeight: 400,
   listStyle: 'none',
   '@media': {
-    [mobile]: { paddingLeft: '2.6vw' },
+    [mobile]: { paddingLeft: `${gutter}` },
   },
 });
 

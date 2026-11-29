@@ -1,6 +1,8 @@
 import { vars } from '@cutting/component-library';
 import { createVar, style } from '@vanilla-extract/css';
 
+import { gutter } from '~/design/layout';
+
 export const vh = createVar();
 
 export const home = style({
@@ -16,7 +18,7 @@ export const dark = style({
 });
 
 export const heading = style({
-  padding: '0 2.6vw 3vw',
+  padding: `0 ${gutter} 3vw`,
   fontWeight: 300,
   fontSize: vars.displaySize.hero,
   lineHeight: 0.9,

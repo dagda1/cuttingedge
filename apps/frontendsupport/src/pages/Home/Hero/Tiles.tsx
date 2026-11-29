@@ -5,22 +5,23 @@ import { useState } from 'react';
 import { usePrefersReducedMotion } from '~/design/usePrefersReducedMotion';
 
 import { formatNumber } from '../viewport';
-import * as styles from './Hero.css';
+import * as styles from './Tiles.css';
 import { useCountUp } from './useCountUp';
 
 const checks = ['lint passed', 'typecheck passed', '4,312 tests passed', 'build passed', 'deploy live'];
 
-const rollingChecks = [...checks, ...checks].map((check, index) => ({ check, id: index }));
+const rollingChecks = [...checks, ...checks, ...checks, ...checks].map((check, index) => ({ check, id: index }));
 
 const paths = [
   'src/utils/debounce.ts',
   'src/lib/debounce.ts',
   'src/hooks/debounce.ts',
-  'src/shared/debounce.ts',
   'src/features/cart/debounce.ts',
 ];
 
-const cycleLength = 8;
+const cycleLength = 6;
+
+const firstShown = 2;
 
 const countUp = { delay: 700, duration: 2600 };
 
@@ -43,16 +44,17 @@ export function DuplicatesTile(): JSX.Element {
   const still = usePrefersReducedMotion();
   const [step, setStep] = useState(0);
 
-  useInterval(() => setStep((current) => (current + 1) % cycleLength), still ? null : 700);
+  useInterval(() => setStep((current) => (current + 1) % cycleLength), still ? null : 800);
 
-  const shown = still ? paths.length : Math.min(step + 1, paths.length);
+  const shown = still ? paths.length : Math.min(step + firstShown, paths.length);
 
   return (
     <span className={styles.tile} aria-hidden="true">
       <small className={styles.tileText}>
+        <b className={styles.copyHead}>duplicated ×{shown}</b>
         {paths.slice(0, shown).map((path) => (
           <span key={path} className={styles.copy}>
-            + {path}
+            {path}
           </span>
         ))}
       </small>

@@ -17,16 +17,20 @@ export function About(): JSX.Element {
               <LazyLoadedImage
                 src="https://res.cloudinary.com/ddospxsc8/image/upload/v1690230987/me_voddxj.png"
                 layout="constrained"
-                alt="Paul Cowan (CEO)"
+                alt="Paul Cowan"
                 loading="lazy"
               />
             </Box>
             <Heading level="2">
               <TextLink external href="https://www.linkedin.com/in/paul-cowan-19bb1116/">
-                Paul Cowan (CEO)
+                Paul Cowan
               </TextLink>
             </Heading>
 
+            <Text component="p">
+              I clean up AI-written React codebases. I measure the codebase, remove what should not be there, and prove
+              the result with the same numbers.
+            </Text>
             <Text component="p">
               I’m an open-source fanatic with countless&nbsp;
               <TextLink

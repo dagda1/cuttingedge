@@ -1,6 +1,7 @@
 import { vars } from '@cutting/component-library';
 import { style } from '@vanilla-extract/css';
 
+import { gutter } from '~/design/layout';
 import { mobile, reducedMotion } from '~/design/media';
 import { ease } from '~/design/motion.css';
 import { textSize } from '~/design/textSize';
@@ -10,7 +11,7 @@ export const item = style({
   gridTemplateColumns: '1.25fr 1fr',
   gap: '4vw',
   alignItems: 'center',
-  padding: '6vw 2.6vw',
+  padding: `6vw ${gutter}`,
   borderTop: `1px solid ${vars.borderColor.inverse}`,
   '@media': {
     [mobile]: { gridTemplateColumns: '1fr' },

@@ -1,6 +1,7 @@
 import { vars } from '@cutting/component-library';
 import { globalStyle, style } from '@vanilla-extract/css';
 
+import { gutter } from '~/design/layout';
 import { mobile } from '~/design/media';
 import { ease } from '~/design/motion.css';
 import { textSize } from '~/design/textSize';
@@ -18,7 +19,7 @@ export const progress = style({
 });
 
 export const head = style({
-  padding: '12vw 2.6vw 4vw',
+  padding: `12vw ${gutter} 4vw`,
   '@media': {
     [mobile]: { paddingTop: '30vw' },
   },
@@ -62,7 +63,7 @@ export const emphasis = style([
 ]);
 
 export const image = style({
-  margin: '0 2.6vw 5vw',
+  margin: `0 ${gutter} 5vw`,
   aspectRatio: '16 / 7',
   background: vars.backgroundColor.inverse,
   borderRadius: '22px',
@@ -76,11 +77,28 @@ globalStyle(`${image} img`, {
   objectFit: 'cover',
 });
 
+export const offer = style({
+  padding: `0 ${gutter} 7vw`,
+  fontSize: vars.fluidSize.small,
+  fontWeight: 300,
+  lineHeight: 1.15,
+  letterSpacing: '-0.03em',
+  textAlign: 'center',
+  textWrap: 'balance',
+});
+
+export const offerLink = style({
+  borderBottom: '.045em solid currentColor',
+  selectors: {
+    '&:hover, &:focus-visible': { color: vars.foregroundColor.promote },
+  },
+});
+
 export const next = style({
   display: 'block',
   background: vars.backgroundColor.inverse,
   color: vars.foregroundColor.inverse,
-  padding: '6vw 2.6vw 7vw',
+  padding: `6vw ${gutter} 7vw`,
 });
 
 export const nextTitle = style({

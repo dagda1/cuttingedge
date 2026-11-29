@@ -1,6 +1,7 @@
 import { vars } from '@cutting/component-library';
 import { keyframes, style } from '@vanilla-extract/css';
 
+import { gutter } from '~/design/layout';
 import { mobile, reducedMotion } from '~/design/media';
 import { ease } from '~/design/motion.css';
 import { textSize } from '~/design/textSize';
@@ -37,7 +38,7 @@ export const dash = style({
 export const steps = style({
   display: 'grid',
   gridTemplateColumns: 'repeat(3, 1fr)',
-  padding: '7vw 2.6vw 12vw',
+  padding: `7vw ${gutter} 12vw`,
   gap: '3vw',
   '@media': {
     [mobile]: { gridTemplateColumns: '1fr' },

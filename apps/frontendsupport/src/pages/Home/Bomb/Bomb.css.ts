@@ -1,6 +1,7 @@
 import { vars } from '@cutting/component-library';
 import { createVar, fallbackVar, keyframes, style } from '@vanilla-extract/css';
 
+import { gutter } from '~/design/layout';
 import { mobile } from '~/design/media';
 import { ease } from '~/design/motion.css';
 
@@ -37,7 +38,7 @@ const hiddenWhenBoomed = {
 
 export const feed = style({
   position: 'absolute',
-  left: '2.6vw',
+  left: `${gutter}`,
   top: '50%',
   translate: '0 -50%',
   width: '26vw',
@@ -90,7 +91,7 @@ export const added = style({
 
 export const tally = style({
   position: 'absolute',
-  right: '2.6vw',
+  right: `${gutter}`,
   top: '50%',
   translate: '0 -50%',
   textAlign: 'right',
@@ -144,7 +145,7 @@ export const bomb = style({
   position: 'absolute',
   inset: 0,
   borderRadius: '50%',
-  background: `radial-gradient(circle at 50% 52%, #ffb08a 0, ${vars.foregroundColor.promote} calc(${warmth} * 30%), #000 calc(${warmth} * 74% + 1%))`,
+  background: `radial-gradient(circle at 50% 52%, #ffb08a 0, ${vars.foregroundColor.promote} calc(${warmth} * 30%), ${vars.foregroundColor.neutral} calc(${warmth} * 74% + 1%))`,
 });
 
 export const fuse = style({
@@ -158,13 +159,13 @@ export const fuse = style({
 
 export const fusePath = style({
   fill: 'none',
-  stroke: '#000',
+  stroke: vars.foregroundColor.neutral,
   strokeWidth: 5,
   strokeLinecap: 'round',
 });
 
 export const fuseBase = style({
-  fill: '#000',
+  fill: vars.foregroundColor.neutral,
 });
 
 const flicker = keyframes({

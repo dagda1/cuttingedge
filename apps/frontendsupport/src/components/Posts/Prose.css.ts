@@ -1,15 +1,16 @@
 import { vars } from '@cutting/component-library';
 import { globalStyle, style } from '@vanilla-extract/css';
 
+import { gutter } from '~/design/layout';
 import { mobile } from '~/design/media';
 import { textSize } from '~/design/textSize';
 
 export const prose = style([
   textSize('large'),
   {
-    padding: '2vw 2.6vw 9vw',
+    padding: `2vw ${gutter} 9vw`,
     display: 'grid',
-    gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 44em) minmax(0, 1fr)',
+    gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 36em) minmax(0, 1fr)',
     lineHeight: 1.6,
     fontWeight: 400,
     '@media': {

@@ -8,7 +8,7 @@ import { content } from '~/design/SitePage.css';
 export default function Testimonials(): JSX.Element {
   return (
     <section className={content}>
-      <PageTitle lead="Testimonials" />
+      <PageTitle lead="Proof" />
       <div className={styles.foot}>
         <p className={styles.footText}>The true measure of success.</p>
       </div>

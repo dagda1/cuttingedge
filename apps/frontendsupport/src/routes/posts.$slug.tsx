@@ -11,6 +11,8 @@ import { ReadingProgress } from '~/components/Posts/ReadingProgress';
 import { usePostsList } from '~/components/Posts/usePostsList';
 import { label } from '~/design/text.css';
 
+import NotFound from './not-found';
+
 type PostData = {
   frontmatter: {
     meta?: {
@@ -32,6 +34,7 @@ function minutesToRead(html: string): number {
 export default function PostRoute(): JSX.Element | null {
   const { slug } = useParams<{ slug: string }>();
   const [postData, setPostData] = useState<PostData | null>(null);
+  const [missing, setMissing] = useState(false);
   const posts = usePostsList();
 
   useEffect(() => {
@@ -39,13 +42,20 @@ export default function PostRoute(): JSX.Element | null {
       fetch(`/posts/${slug}.json`)
         .then((res) => res.json())
         .then((data) => setPostData(data))
-        .catch(console.error);
+        .catch((error: unknown) => {
+          console.error(`posts: could not load "${slug}"`, error);
+          setMissing(true);
+        });
     }
   }, [slug]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [postData]);
+
+  if (missing) {
+    return <NotFound />;
+  }
 
   if (!postData) {
     return null;
@@ -75,6 +85,13 @@ export default function PostRoute(): JSX.Element | null {
         </div>
       )}
       <article className={prose} dangerouslySetInnerHTML={{ __html: postData.html }} />
+      <p className={styles.offer}>
+        A clean codebase, so your AI writes clean code.{' '}
+        <Link className={styles.offerLink} to="/contact">
+          Start with a free call
+        </Link>
+        .
+      </p>
       {older && (
         <Link className={styles.next} to={`/posts/${older.slug}`}>
           <small className={label}>Next post</small>

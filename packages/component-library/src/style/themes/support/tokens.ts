@@ -117,7 +117,7 @@ export const tokens: DeepPartial<Tokens> = {
       giant: '24.3vw',
     },
     fluid: {
-      code: 'clamp(10px, 0.95vw, 14px)',
+      code: 'clamp(12px, 0.95vw, 14px)',
       small: 'clamp(20px, 2.75vw, 41px)',
       medium: 'clamp(23px, 3.15vw, 50px)',
       large: 'clamp(32px, 4vw, 61px)',

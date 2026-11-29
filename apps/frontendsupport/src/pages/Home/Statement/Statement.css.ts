@@ -1,11 +1,12 @@
 import { vars } from '@cutting/component-library';
 import { style } from '@vanilla-extract/css';
 
+import { gutter } from '~/design/layout';
 import { reducedMotion } from '~/design/media';
 import { ease } from '~/design/motion.css';
 
 export const statement = style({
-  padding: '14vw 2.6vw 8vw',
+  padding: `14vw ${gutter} 8vw`,
   fontSize: vars.displaySize.xxlarge,
   lineHeight: 0.93,
   letterSpacing: '-0.045em',

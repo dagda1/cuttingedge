@@ -1,7 +1,9 @@
 import cs from 'classnames';
 import { Link, NavLink } from 'react-router';
 
+import { MobileMenu } from './MobileMenu';
 import * as styles from './SiteChrome.css';
+import { ThemeButton } from './ThemeButton';
 
 export interface ChromeLink {
   label: string;
@@ -12,15 +14,10 @@ interface SiteChromeProps {
   links: readonly ChromeLink[];
 }
 
-function toggleTheme(): void {
-  const root = document.documentElement;
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-}
-
 export function SiteChrome({ links }: SiteChromeProps): JSX.Element {
   return (
     <>
-      <Link className={styles.mark} to="/" aria-label="frontendrescue">
+      <Link className={styles.mark} to="/" aria-label="Frontend Rescue">
         <span className={styles.letter}>F</span>
         <span className={styles.letter}>R</span>
       </Link>
@@ -34,10 +31,9 @@ export function SiteChrome({ links }: SiteChromeProps): JSX.Element {
             {link.label}
           </NavLink>
         ))}
+        <ThemeButton />
       </nav>
-      <button type="button" className={styles.toggle} onClick={toggleTheme} aria-label="Switch light and dark">
-        <span className={styles.knob} />
-      </button>
+      <MobileMenu links={links} />
     </>
   );
 }

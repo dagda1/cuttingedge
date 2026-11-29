@@ -1,11 +1,12 @@
 import { vars } from '@cutting/component-library';
 import { style } from '@vanilla-extract/css';
 
+import { gutter } from '~/design/layout';
 import { ease } from '~/design/motion.css';
 import { textSize } from '~/design/textSize';
 
 export const close = style({
-  padding: '6vw 2.6vw 5vw',
+  padding: `6vw ${gutter} 5vw`,
 });
 
 export const title = style({

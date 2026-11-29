@@ -1,6 +1,7 @@
 import { vars } from '@cutting/component-library';
 import { globalStyle, style } from '@vanilla-extract/css';
 
+import { gutter } from './layout';
 import { mobile, reducedMotion } from './media';
 
 export const page = style({
@@ -49,7 +50,7 @@ globalStyle(`${page} *, ${page} *::before, ${page} *::after`, {
 });
 
 export const content = style({
-  padding: '12vw 2.6vw 6vw',
+  padding: `12vw ${gutter} 6vw`,
   '@media': {
     [mobile]: { paddingTop: '30vw' },
   },
