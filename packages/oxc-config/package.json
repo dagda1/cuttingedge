@@ -31,10 +31,10 @@
   ],
   "dependencies": {
     "eslint-plugin-simple-import-sort": "14.0.0",
-    "eslint-plugin-sonarjs": "4.2.2",
-    "eslint-plugin-storybook": "10.6.7",
-    "oxfmt": "0.79.0",
-    "oxlint": "1.94.0"
+    "eslint-plugin-sonarjs": "4.2.3",
+    "eslint-plugin-storybook": "10.6.9",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0"
   },
   "exports": {
     "./eslint": {
@@ -58,6 +58,6 @@
     "lint": "oxlint . --fix && oxfmt ."
   },
   "devDependencies": {
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   }
 }
