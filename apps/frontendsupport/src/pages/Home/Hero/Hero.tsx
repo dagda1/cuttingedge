@@ -25,7 +25,7 @@ export function Hero(): JSX.Element {
           <span className={styles.arrow}>↓</span>
         </span>
       </h1>
-      <p className={styles.aside}>* AI needs a clean codebase to write clean code.</p>
+      <p className={styles.aside}>* I clean up your codebase and leave guardrails so it can&apos;t slip back.</p>
     </section>
   );
 }

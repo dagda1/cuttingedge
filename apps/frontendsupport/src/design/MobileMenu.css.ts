@@ -65,10 +65,12 @@ export const panel = style({
   inset: 0,
   display: 'flex',
   flexDirection: 'column',
-  justifyContent: 'flex-end',
-  padding: `0 ${gutter} 30px`,
+  justifyContent: 'flex-start',
+  padding: `30vw ${gutter} 0`,
   background: vars.backgroundColor.inverse,
   color: vars.foregroundColor.inverse,
+  fontFamily: vars.fontFamily.text,
+  WebkitFontSmoothing: 'antialiased',
   animation: `${fadeIn} .3s ${ease}`,
   '@media': {
     [reducedMotion]: { animation: 'none' },
@@ -88,6 +90,8 @@ export const list = style({
 export const item = style({
   color: 'inherit',
   textDecoration: 'none',
+  padding: '.14em 0 .1em',
+  borderBottom: `1px solid ${vars.borderColor.inverse}`,
   selectors: {
     '&:nth-child(odd)': {
       fontFamily: vars.fontFamily.serif,
@@ -100,9 +104,7 @@ export const item = style({
 });
 
 export const call = style({
-  marginTop: '8vw',
-  paddingTop: '6vw',
-  borderTop: `1px solid ${vars.borderColor.inverse}`,
+  marginTop: '6vw',
   color: 'inherit',
   textDecoration: 'none',
 });

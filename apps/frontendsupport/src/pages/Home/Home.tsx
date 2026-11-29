@@ -3,13 +3,14 @@ import { useRef } from 'react';
 import { it } from '~/design/text.css';
 
 import { Bomb } from './Bomb/Bomb';
+import { Blocked } from './Cases/Blocked';
 import { Cases } from './Cases/Cases';
 import { Close } from './Close/Close';
 import { Hero } from './Hero/Hero';
 import * as styles from './Home.css';
 import { Marquee, Steps } from './Method/Method';
 import { Problems } from './Problems/Problems';
-import { GoalStatement, WorseStatement } from './Statement/Statement';
+import { GoalStatement, GuardStatement, WorseStatement } from './Statement/Statement';
 import { useViewportHeight } from './viewport';
 
 export function Home(): JSX.Element {
@@ -32,6 +33,8 @@ export function Home(): JSX.Element {
         <GoalStatement />
         <Marquee />
         <Steps />
+        <GuardStatement />
+        <Blocked />
       </div>
       <div className={styles.scallop} aria-hidden="true" />
       <Close />

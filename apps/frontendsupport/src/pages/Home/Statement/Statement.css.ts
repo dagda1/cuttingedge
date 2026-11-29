@@ -19,6 +19,16 @@ export const goal = style({
   paddingBottom: '9vw',
 });
 
+export const guard = style({
+  borderTop: `1px solid ${vars.borderColor.inverse}`,
+  paddingTop: '9vw',
+  paddingBottom: '7vw',
+});
+
+export const key = style({
+  color: vars.foregroundColor.positive,
+});
+
 export const row = style({
   display: 'block',
   overflow: 'hidden',

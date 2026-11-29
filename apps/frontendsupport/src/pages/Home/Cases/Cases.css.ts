@@ -20,6 +20,12 @@ export const item = style({
 
 export const itemIn = style({});
 
+export const passed = style({});
+
+export const blocked = style({
+  paddingBottom: '10vw',
+});
+
 export const index = style([
   textSize('large'),
   {
@@ -109,6 +115,9 @@ export const codeHeader = style({
 export const status = style({
   color: vars.foregroundColor.positive,
   fontWeight: 500,
+  selectors: {
+    [`${blocked} &`]: { color: vars.foregroundColor.promote },
+  },
 });
 
 export const source = style({
