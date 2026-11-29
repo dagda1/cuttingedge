@@ -1,0 +1,31 @@
+import { it } from '~/design/tokens.css';
+
+import * as styles from './Hero.css';
+import { CountTile, DuplicatesTile, SlowTile, TicksTile } from './Tiles';
+
+export function Hero(): JSX.Element {
+  return (
+    <section className={styles.hero}>
+      <h1 className={styles.title}>
+        <span className={styles.line}>
+          <TicksTile />
+          <span className={it}>AI code</span>
+        </span>
+        <span className={styles.line}>
+          <span className={it}>works.</span>
+          <DuplicatesTile />
+        </span>
+        <span className={styles.line}>
+          <CountTile />
+          <span>That&apos;s the</span>
+        </span>
+        <span className={styles.line}>
+          <span>Problem</span>
+          <SlowTile />
+          <span className={styles.arrow}>↓</span>
+        </span>
+      </h1>
+      <p className={styles.aside}>* AI needs a clean codebase to write clean code.</p>
+    </section>
+  );
+}

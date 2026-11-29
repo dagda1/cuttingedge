@@ -1,56 +1,61 @@
-import { Box, Heading, List, PageBlock, Stack, Text, vars } from '@cutting/component-library';
-import { Image } from '@unpic/react';
+import cs from 'classnames';
+import { Link } from 'react-router';
+
+import { it, label } from '~/design/tokens.css';
 
 import type { PostData } from '../../types/post';
-import { ImagePlaceholder } from '../ImagePlaceholder/ImagePlaceholder';
-import { LazyLoadedImage } from '../LazyLoadedImage/LazyLoadedImage';
-import { TextNavLink } from '../TextNavLink/TextNavLink';
+import { PostDate, Tags } from './PostMeta';
+import * as styles from './Posts.css';
+import { useStaggeredReveal } from './useStaggeredReveal';
 
 interface PostsProps {
   posts: PostData[];
 }
 
 export function Posts({ posts }: PostsProps): JSX.Element {
+  const [rows, revealed] = useStaggeredReveal<HTMLDivElement>(posts.map((post) => post.slug));
+
   return (
-    <Box style={{ marginTop: '6rem' }} display="flex" justifyContent="center">
-      <PageBlock>
-        <Stack space="medium">
-          <Heading level="1">leading from the front(end)</Heading>
-          <List type="none">
-            {posts.map((post) => {
-              const ImageComponent = post.image?.endsWith('gif') ? Image : LazyLoadedImage;
-              return (
-                <Box
-                  key={post.slug}
-                  padding={{ mobile: 'small', desktop: 'none' }}
-                  style={{ border: `1px solid ${vars.foregroundColor.primary}` }}
-                >
-                  <Box display={{ mobile: 'block', desktop: 'flex' }} alignItems="center">
-                    <Box marginRight="small" style={{ minWidth: 150, minHeight: 100 }}>
-                      {post.image ? (
-                        <ImageComponent loading="lazy" src={post.image} width={150} height={100} />
-                      ) : (
-                        <ImagePlaceholder />
-                      )}
-                    </Box>
-                    <Stack space="medium">
-                      <Heading level="2">
-                        <TextNavLink key={post.slug} underline to={`/posts/${post.slug}`}>
-                          {post.title}
-                        </TextNavLink>
-                      </Heading>
-                      <Box paddingY={{ mobile: 'medium', desktop: 'none' }}>
-                        <Text component="p">{post.description}</Text>
-                      </Box>
-                      <Text tone="promote">{post.formattedDate}</Text>
-                    </Stack>
-                  </Box>
-                </Box>
-              );
-            })}
-          </List>
-        </Stack>
-      </PageBlock>
-    </Box>
+    <>
+      <h1 className={styles.head}>
+        <span className={styles.headLine}>
+          <span className={cs(it, styles.headText)}>Leading from</span>
+        </span>
+        <span className={styles.headLine}>
+          <span className={styles.headText}>the front(end)</span>
+        </span>
+      </h1>
+      {posts.length > 0 && (
+        <div className={cs(label, styles.count)}>
+          <span>
+            {posts.length} {posts.length === 1 ? 'post' : 'posts'}
+          </span>
+          <span>newest first</span>
+        </div>
+      )}
+      <div ref={rows}>
+        {posts.map((post, index) => (
+          <Link
+            key={post.slug}
+            to={`/posts/${post.slug}`}
+            className={cs(styles.row, { [styles.rowIn]: revealed.has(post.slug) })}
+            data-reveal={post.slug}
+          >
+            <span className={styles.index}>
+              {index + 1}/{posts.length}
+            </span>
+            <div>
+              <h2 className={styles.title}>{post.title}</h2>
+              {post.description && <p className={styles.description}>{post.description}</p>}
+            </div>
+            <div className={styles.meta}>
+              {post.date && <PostDate className={styles.date} date={post.date} />}
+              {post.tags && <Tags tags={post.tags} />}
+            </div>
+            <span className={styles.go}>↗</span>
+          </Link>
+        ))}
+      </div>
+    </>
   );
 }
