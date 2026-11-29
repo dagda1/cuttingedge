@@ -20,7 +20,7 @@ export function Hero(): JSX.Element {
           <span>That&apos;s the</span>
         </span>
         <span className={styles.line}>
-          <span>Problem</span>
+          <span className={styles.last}>Problem</span>
           <SlowTile />
           <span className={styles.arrow}>↓</span>
         </span>

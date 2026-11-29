@@ -41,7 +41,13 @@ const button = `${actions} button`;
 
 globalStyle(`${actions} > div > div`, {
   flexWrap: 'wrap',
+  alignItems: 'baseline',
   gap: '3vw',
+});
+
+globalStyle(`${button} ~ button`, {
+  fontSize: vars.textSize.large.tablet.fontSize,
+  letterSpacing: 0,
 });
 
 globalStyle(button, {
@@ -93,6 +99,13 @@ export const foot = style([
     lineHeight: 1.4,
   },
 ]);
+
+export const textLink = style({
+  borderBottom: '1px solid currentColor',
+  selectors: {
+    '&:hover, &:focus-visible': { color: vars.foregroundColor.promote },
+  },
+});
 
 export const footText = style({
   maxWidth: '24em',

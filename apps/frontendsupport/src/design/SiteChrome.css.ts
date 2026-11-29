@@ -46,6 +46,7 @@ export const links = style([
     right: '40px',
     fontWeight: 400,
     display: 'flex',
+    alignItems: 'center',
     gap: '28px',
     '@media': {
       [mobile]: { display: 'none' },
@@ -90,36 +91,25 @@ export const here = style({
   },
 });
 
-export const toggle = style([
-  chrome,
-  {
-    bottom: '30px',
-    left: '30px',
-    width: '46px',
-    height: '26px',
-    padding: 0,
-    border: '1.5px solid #fff',
-    borderRadius: '99px',
-    background: 'none',
-    cursor: 'pointer',
-  },
-]);
+export const themeButton = style({
+  display: 'grid',
+  placeItems: 'center',
+  width: '44px',
+  height: '44px',
+  margin: '-14px -12px -14px -8px',
+  padding: 0,
+  border: 'none',
+  background: 'none',
+  color: 'inherit',
+  cursor: 'pointer',
+});
 
-export const knob = style({
-  position: 'absolute',
-  top: '4px',
-  left: '5px',
-  width: '15px',
-  height: '15px',
-  borderRadius: '50%',
-  background: '#fff',
-  transition: `transform .4s ${ease}`,
-  selectors: {
-    '[data-theme="dark"] &': {
-      transform: 'translateX(18px)',
-    },
-  },
-  '@media': {
-    [reducedMotion]: { transition: 'none' },
-  },
+export const themeIcon = style({
+  width: '20px',
+  height: '20px',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.5,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
 });
