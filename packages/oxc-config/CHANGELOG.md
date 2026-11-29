@@ -1,5 +1,11 @@
 # @cutting/eslint-config
 
+## 1.2.1
+
+### Patch Changes
+
+- 2b251dc: minor packag update
+
 ## 1.2.0
 
 ### Minor Changes

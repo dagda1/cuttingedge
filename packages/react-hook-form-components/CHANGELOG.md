@@ -1,5 +1,12 @@
 # @cutting/react-hook-form-components
 
+## 0.20.2
+
+### Patch Changes
+
+- Updated dependencies [2b251dc]
+  - @cutting/component-library@5.58.1
+
 ## 0.20.1
 
 ### Patch Changes

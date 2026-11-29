@@ -1,5 +1,11 @@
 # @cutting/component-library
 
+## 5.58.1
+
+### Patch Changes
+
+- 2b251dc: minor packag update
+
 ## 5.58.0
 
 ### Minor Changes

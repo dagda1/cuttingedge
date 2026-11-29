@@ -1,5 +1,11 @@
 # @cutting/devtools
 
+## 4.79.1
+
+### Patch Changes
+
+- 2b251dc: minor packag update
+
 ## 4.79.0
 
 ### Minor Changes

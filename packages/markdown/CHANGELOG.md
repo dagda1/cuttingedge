@@ -1,5 +1,11 @@
 # @cutting/markdown
 
+## 0.16.1
+
+### Patch Changes
+
+- 2b251dc: minor packag update
+
 ## 0.16.0
 
 ### Minor Changes

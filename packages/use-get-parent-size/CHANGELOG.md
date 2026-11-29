@@ -1,5 +1,11 @@
 # @cutting/use-get-parent-size
 
+## 2.17.1
+
+### Patch Changes
+
+- 2b251dc: minor packag update
+
 ## 2.17.0
 
 ### Minor Changes
