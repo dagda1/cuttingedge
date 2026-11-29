@@ -1,9 +1,11 @@
+import { vars } from '@cutting/component-library';
+
 export function Fallback(): JSX.Element {
   return (
     <div
       style={{
-        background: '#0E151D',
-        color: '#A9ADC1',
+        background: vars.backgroundColor.body,
+        color: vars.foregroundColor.neutral,
         position: 'absolute',
         top: 0,
         left: 0,

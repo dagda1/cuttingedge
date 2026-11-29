@@ -1,10 +1,11 @@
+import { vars } from '@cutting/component-library';
 import { style } from '@vanilla-extract/css';
 
-import { mobile, palette, reducedMotion } from '~/design/tokens.css';
+import { mobile, reducedMotion } from '~/design/media';
 
 export const problems = style({
   padding: '6vw 2.6vw 14vw 36.5vw',
-  fontSize: 'clamp(22px, 3.05vw, 46px)',
+  fontSize: vars.fluidSize.small,
   lineHeight: 1.22,
   letterSpacing: '-0.02em',
   fontWeight: 400,
@@ -20,7 +21,7 @@ export const problem = style({
   opacity: 0.28,
   transition: 'opacity .5s',
   padding: '.28em 0',
-  borderBottom: `1px solid ${palette.rule}`,
+  borderBottom: `1px solid ${vars.borderColor.inverse}`,
   '::before': {
     content: '"*"',
     display: 'inline-block',

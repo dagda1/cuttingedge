@@ -1,7 +1,10 @@
+import { vars } from '@cutting/component-library';
 import { globalStyle, keyframes, style } from '@vanilla-extract/css';
 
+import { mobile, reducedMotion } from '~/design/media';
+import { ease, nudge } from '~/design/motion.css';
 import { loaded } from '~/design/SitePage.css';
-import { ease, font, mobile, nudge, palette, reducedMotion } from '~/design/tokens.css';
+import { textSize } from '~/design/textSize';
 
 import { vh } from '../Home.css';
 
@@ -19,7 +22,7 @@ export const hero = style({
 
 export const title = style({
   fontWeight: 300,
-  fontSize: `min(12.9vw, calc(${vh} * .224))`,
+  fontSize: `min(${vars.displaySize.hero}, calc(${vh} * .2))`,
   lineHeight: 0.9,
   letterSpacing: '-0.045em',
   textTransform: 'uppercase',
@@ -60,39 +63,41 @@ export const arrow = style({
   animation: `${nudge} 2.2s ease-in-out infinite`,
 });
 
-export const aside = style({
-  position: 'absolute',
-  right: '4.6vw',
-  top: 'calc(50% - 11vw)',
-  width: '13.5em',
-  fontSize: '15px',
-  lineHeight: 1.3,
-  fontWeight: 400,
-  textIndent: '-1em',
-  paddingLeft: '1em',
-  opacity: 0,
-  transition: 'opacity 1s .8s',
-  selectors: {
-    [`${loaded} &`]: { opacity: 1 },
-  },
-  '@media': {
-    [mobile]: {
-      position: 'static',
-      margin: '8vw 0 0 2vw',
+export const aside = style([
+  textSize('small'),
+  {
+    position: 'absolute',
+    right: '4.6vw',
+    top: 'calc(50% - 11vw)',
+    width: '13.5em',
+    lineHeight: 1.3,
+    fontWeight: 400,
+    textIndent: '-1em',
+    paddingLeft: '1em',
+    opacity: 0,
+    transition: 'opacity 1s .8s',
+    selectors: {
+      [`${loaded} &`]: { opacity: 1 },
     },
-    [reducedMotion]: { opacity: 1 },
+    '@media': {
+      [mobile]: {
+        position: 'static',
+        margin: '8vw 0 0 2vw',
+      },
+      [reducedMotion]: { opacity: 1 },
+    },
   },
-});
+]);
 
 export const tile = style({
   flex: 'none',
   width: '1.42em',
   height: '.82em',
-  background: palette.black,
-  color: palette.white,
+  background: vars.backgroundColor.inverse,
+  color: vars.foregroundColor.inverse,
   overflow: 'hidden',
   position: 'relative',
-  fontFamily: font.mono,
+  fontFamily: vars.fontFamily.mono,
   letterSpacing: 0,
   textTransform: 'none',
   transition: `scale .5s ${ease}`,
@@ -119,22 +124,22 @@ export const rolling = style({
 });
 
 export const tick = style({
-  color: palette.tick,
+  color: vars.foregroundColor.positive,
   fontStyle: 'normal',
 });
 
 export const copy = style({
   display: 'block',
   selectors: {
-    '&:last-child': { color: palette.flag },
+    '&:last-child': { color: vars.foregroundColor.promote },
   },
 });
 
 export const countTile = style({
   display: 'grid',
   placeItems: 'center',
-  background: palette.tick,
-  color: palette.black,
+  background: vars.foregroundColor.positive,
+  color: vars.backgroundColor.inverse,
 });
 
 export const countValue = style({
@@ -155,7 +160,7 @@ export const slowValue = style({
   bottom: '.2em',
   fontSize: '.3em',
   fontWeight: 500,
-  color: palette.flag,
+  color: vars.foregroundColor.promote,
   letterSpacing: '-0.04em',
 });
 
@@ -172,7 +177,7 @@ export const slowBar = style({
   bottom: 0,
   height: '.05em',
   width: '100%',
-  background: palette.flag,
+  background: vars.foregroundColor.promote,
   transformOrigin: 'left',
   animation: `${crawl} 7s linear infinite`,
 });

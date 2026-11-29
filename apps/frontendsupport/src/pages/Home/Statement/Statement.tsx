@@ -1,7 +1,7 @@
 import cs from 'classnames';
 import type { ReactNode } from 'react';
 
-import { it } from '~/design/tokens.css';
+import { it } from '~/design/text.css';
 import { useInView } from '~/design/useInView';
 
 import * as styles from './Statement.css';

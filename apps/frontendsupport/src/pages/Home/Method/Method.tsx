@@ -2,7 +2,7 @@ import { range } from '@cutting/util';
 import cs from 'classnames';
 import { Fragment } from 'react';
 
-import { it } from '~/design/tokens.css';
+import { it } from '~/design/text.css';
 import { useInView } from '~/design/useInView';
 
 import * as styles from './Method.css';

@@ -1,10 +1,11 @@
+import { vars } from '@cutting/component-library';
 import Skeleton from 'react-loading-skeleton';
 
 export function HomeSkeleton(): JSX.Element {
   return (
     <div
       style={{
-        background: '#0E151D',
+        background: vars.backgroundColor.body,
         position: 'absolute',
         top: 0,
         left: 0,
@@ -21,20 +22,26 @@ export function HomeSkeleton(): JSX.Element {
     >
       <div style={{ maxWidth: '900px', width: '100%', textAlign: 'center' }}>
         <Skeleton
-          baseColor="#1a2332"
-          highlightColor="#2a3442"
+          baseColor={vars.borderColor.standard}
+          highlightColor={vars.backgroundColor.body}
           height={60}
           count={2}
           style={{ marginBottom: '1.5rem' }}
         />
         <Skeleton
-          baseColor="#1a2332"
-          highlightColor="#2a3442"
+          baseColor={vars.borderColor.standard}
+          highlightColor={vars.backgroundColor.body}
           height={30}
           count={2}
           style={{ marginBottom: '2.5rem' }}
         />
-        <Skeleton baseColor="#1a2332" highlightColor="#2a3442" height={50} width={200} borderRadius={8} />
+        <Skeleton
+          baseColor={vars.borderColor.standard}
+          highlightColor={vars.backgroundColor.body}
+          height={50}
+          width={200}
+          borderRadius={8}
+        />
       </div>
     </div>
   );

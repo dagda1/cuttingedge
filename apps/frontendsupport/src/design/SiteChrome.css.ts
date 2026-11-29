@@ -1,17 +1,22 @@
+import { vars } from '@cutting/component-library';
 import { style } from '@vanilla-extract/css';
 
-import { ease, font, mobile, reducedMotion } from './tokens.css';
+import { mobile, reducedMotion } from './media';
+import { ease } from './motion.css';
+import { headingSize, textSize } from './textSize';
 
-const chrome = style({
-  position: 'fixed',
-  zIndex: 50,
-  mixBlendMode: 'difference',
-  color: '#fff',
-  fontFamily: font.sans,
-  fontSize: '34px',
-  lineHeight: 1,
-  WebkitFontSmoothing: 'antialiased',
-});
+const chrome = style([
+  headingSize('3'),
+  {
+    position: 'fixed',
+    zIndex: 50,
+    mixBlendMode: 'difference',
+    color: '#fff',
+    fontFamily: vars.fontFamily.text,
+    lineHeight: 1,
+    WebkitFontSmoothing: 'antialiased',
+  },
+]);
 
 export const mark = style([
   chrome,
@@ -34,11 +39,11 @@ export const letter = style({
 });
 
 export const links = style([
+  textSize('small'),
   chrome,
   {
     top: '40px',
     right: '40px',
-    fontSize: '15px',
     fontWeight: 400,
     display: 'flex',
     gap: '28px',

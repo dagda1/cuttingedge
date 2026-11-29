@@ -1,10 +1,11 @@
+import { vars } from '@cutting/component-library';
 import Skeleton from 'react-loading-skeleton';
 
 export function ContactSkeleton(): JSX.Element {
   return (
     <div
       style={{
-        background: '#0E151D',
+        background: vars.backgroundColor.body,
         position: 'absolute',
         top: 0,
         left: 0,
@@ -18,16 +19,32 @@ export function ContactSkeleton(): JSX.Element {
       }}
     >
       <div style={{ maxWidth: '600px', margin: '0 auto', textAlign: 'center' }}>
-        <Skeleton baseColor="#1a2332" highlightColor="#2a3442" height={50} style={{ marginBottom: '1rem' }} />
-        <Skeleton baseColor="#1a2332" highlightColor="#2a3442" height={30} style={{ marginBottom: '3rem' }} />
         <Skeleton
-          baseColor="#1a2332"
-          highlightColor="#2a3442"
+          baseColor={vars.borderColor.standard}
+          highlightColor={vars.backgroundColor.body}
+          height={50}
+          style={{ marginBottom: '1rem' }}
+        />
+        <Skeleton
+          baseColor={vars.borderColor.standard}
+          highlightColor={vars.backgroundColor.body}
+          height={30}
+          style={{ marginBottom: '3rem' }}
+        />
+        <Skeleton
+          baseColor={vars.borderColor.standard}
+          highlightColor={vars.backgroundColor.body}
           height={50}
           count={4}
           style={{ marginBottom: '1.5rem' }}
         />
-        <Skeleton baseColor="#1a2332" highlightColor="#2a3442" height={50} width={150} borderRadius={8} />
+        <Skeleton
+          baseColor={vars.borderColor.standard}
+          highlightColor={vars.backgroundColor.body}
+          height={50}
+          width={150}
+          borderRadius={8}
+        />
       </div>
     </div>
   );

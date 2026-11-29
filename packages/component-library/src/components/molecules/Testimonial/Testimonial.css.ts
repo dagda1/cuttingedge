@@ -1,6 +1,5 @@
 import { globalStyle, style } from '@vanilla-extract/css';
 
-import { palette } from '~/style/palette.css';
 import { vars } from '~/style/themes/vars.css';
 
 export const root = style({
@@ -8,12 +7,11 @@ export const root = style({
 });
 
 globalStyle(`${root} figcaption cite span`, {
-  color: palette.white,
+  color: vars.foregroundColor.neutral,
 });
 
 globalStyle(`${root} blockquote`, {
-  boxShadow: '0 0 6px rgb(0 0 0 / 50%)',
-  background: palette.white,
+  borderTop: `1px solid ${vars.borderColor.standard}`,
   borderLeft: '0.5rem solid transparent',
   width: '100%',
   margin: `${vars.space['medium']} 0 ${vars.space['xsmall']} 0`,
@@ -27,7 +25,7 @@ globalStyle(`${root} blockquote::before`, {
   bottom: vars.space['large'],
   height: 0,
   font: 'italic 400%/1 Cochin,Georgia,"Times New Roman", serif',
-  color: palette.black,
+  color: vars.foregroundColor.neutral,
   marginLeft: '-0.95em',
 });
 
@@ -39,5 +37,5 @@ globalStyle(`${root} blockquote:after`, {
   bottom: vars.space['large'],
   height: 0,
   font: 'italic 400%/1 Cochin,Georgia,"Times New Roman", serif',
-  color: palette.black,
+  color: vars.foregroundColor.neutral,
 });

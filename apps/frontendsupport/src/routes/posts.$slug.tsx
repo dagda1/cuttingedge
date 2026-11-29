@@ -9,7 +9,7 @@ import { PostDate, Tags } from '~/components/Posts/PostMeta';
 import { prose } from '~/components/Posts/Prose.css';
 import { ReadingProgress } from '~/components/Posts/ReadingProgress';
 import { usePostsList } from '~/components/Posts/usePostsList';
-import { label } from '~/design/tokens.css';
+import { label } from '~/design/text.css';
 
 type PostData = {
   frontmatter: {

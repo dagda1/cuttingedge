@@ -1,4 +1,4 @@
-import { it } from '~/design/tokens.css';
+import { it } from '~/design/text.css';
 
 import * as styles from './Hero.css';
 import { CountTile, DuplicatesTile, SlowTile, TicksTile } from './Tiles';

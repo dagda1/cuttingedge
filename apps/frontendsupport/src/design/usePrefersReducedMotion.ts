@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-import { reducedMotion } from './tokens.css';
+import { reducedMotion } from './media';
 
 function subscribe(onChange: () => void): () => void {
   const query = matchMedia(reducedMotion);

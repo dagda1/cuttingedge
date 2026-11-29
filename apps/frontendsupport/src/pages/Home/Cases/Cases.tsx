@@ -61,7 +61,7 @@ function Case({ study, position }: CaseProps): JSX.Element {
       <div>
         <span className={styles.index}>{position}</span>
         <h3 className={styles.title}>{study.title}</h3>
-        <p className={styles.text}>{study.text}</p>
+        <p className={styles.summary}>{study.text}</p>
       </div>
       <div className={styles.code}>
         <header className={styles.codeHeader}>

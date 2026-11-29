@@ -13,6 +13,8 @@ import { PostsSkeleton } from './components/Fallback/PostsSkeleton';
 import { TestimonialsSkeleton } from './components/Fallback/TestimonialsSkeleton';
 import { Header } from './components/Header/Header';
 import { contactFormProps } from './constants';
+import { SiteFooter } from './design/SiteFooter';
+import { SitePage } from './design/SitePage';
 import Home from './routes/_index';
 import Testimonials from './routes/testimonials';
 
@@ -27,67 +29,70 @@ export function MainRoutes(): React.JSX.Element {
   return (
     <ApplicationLayout theme="supportTheme" headerAriaLabel="Frontend Rescue" header={<Header />}>
       <FormContextProvider {...contactFormProps}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route
-            path="/about"
-            element={
-              <Suspense fallback={<AboutSkeleton />}>
-                <About />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/contact"
-            element={
-              <Suspense fallback={<ContactSkeleton />}>
-                <Contact />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/email/confirmation"
-            element={
-              <Suspense fallback={<EmailConfirmationSkeleton />}>
-                <EmailConfirmation />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/posts"
-            element={
-              <Suspense fallback={<PostsSkeleton />}>
-                <Posts />
-              </Suspense>
-            }
-          >
+        <SitePage>
+          <Routes>
+            <Route path="/" element={<Home />} />
             <Route
-              index
+              path="/about"
               element={
-                <Suspense fallback={<PostsSkeleton />}>
-                  <PostsIndex />
+                <Suspense fallback={<AboutSkeleton />}>
+                  <About />
                 </Suspense>
               }
             />
             <Route
-              path=":slug"
+              path="/contact"
               element={
-                <Suspense fallback={<PostsSkeleton />}>
-                  <PostSlug />
+                <Suspense fallback={<ContactSkeleton />}>
+                  <Contact />
                 </Suspense>
               }
             />
-          </Route>
+            <Route
+              path="/email/confirmation"
+              element={
+                <Suspense fallback={<EmailConfirmationSkeleton />}>
+                  <EmailConfirmation />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/posts"
+              element={
+                <Suspense fallback={<PostsSkeleton />}>
+                  <Posts />
+                </Suspense>
+              }
+            >
+              <Route
+                index
+                element={
+                  <Suspense fallback={<PostsSkeleton />}>
+                    <PostsIndex />
+                  </Suspense>
+                }
+              />
+              <Route
+                path=":slug"
+                element={
+                  <Suspense fallback={<PostsSkeleton />}>
+                    <PostSlug />
+                  </Suspense>
+                }
+              />
+            </Route>
 
-          <Route
-            path="/testimonials"
-            element={
-              <Suspense fallback={<TestimonialsSkeleton />}>
-                <Testimonials />
-              </Suspense>
-            }
-          />
-        </Routes>
+            <Route
+              path="/testimonials"
+              element={
+                <Suspense fallback={<TestimonialsSkeleton />}>
+                  <Testimonials />
+                </Suspense>
+              }
+            />
+          </Routes>
+          <SiteFooter />
+        </SitePage>
       </FormContextProvider>
     </ApplicationLayout>
   );

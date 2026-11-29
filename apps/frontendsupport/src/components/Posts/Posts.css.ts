@@ -1,19 +1,22 @@
+import { vars } from '@cutting/component-library';
 import { style } from '@vanilla-extract/css';
 
+import { mobile, reducedMotion } from '~/design/media';
+import { ease } from '~/design/motion.css';
 import { loaded } from '~/design/SitePage.css';
-import { colors, ease, font, mobile, palette, reducedMotion } from '~/design/tokens.css';
+import { textSize } from '~/design/textSize';
 
 export const head = style({
   padding: '11vw 2.6vw 5vw',
   fontWeight: 300,
-  fontSize: '11.4vw',
+  fontSize: vars.displaySize.xxxlarge,
   lineHeight: 0.9,
   letterSpacing: '-0.045em',
   textTransform: 'uppercase',
   '@media': {
     [mobile]: {
       paddingTop: '30vw',
-      fontSize: '13vw',
+      fontSize: vars.displaySize.hero,
     },
   },
 });
@@ -53,7 +56,7 @@ export const row = style({
   gap: '2vw',
   alignItems: 'baseline',
   padding: '3.2vw 2.6vw 3.4vw',
-  borderTop: `1px solid ${colors.line}`,
+  borderTop: `1px solid ${vars.borderColor.standard}`,
   position: 'relative',
   isolation: 'isolate',
   cursor: 'pointer',
@@ -64,15 +67,15 @@ export const row = style({
     content: '""',
     position: 'absolute',
     inset: 0,
-    background: palette.black,
+    background: vars.backgroundColor.inverse,
     transform: 'scaleY(0)',
     transformOrigin: 'bottom',
     transition: `transform .5s ${ease}`,
     zIndex: -1,
   },
   selectors: {
-    '&:last-child': { borderBottom: `1px solid ${colors.line}` },
-    '&:hover': { color: palette.white },
+    '&:last-child': { borderBottom: `1px solid ${vars.borderColor.standard}` },
+    '&:hover': { color: vars.foregroundColor.inverse },
     '&:hover::before': { transform: 'scaleY(1)' },
   },
   '@media': {
@@ -93,15 +96,17 @@ export const rowIn = style({
   transform: 'none',
 });
 
-export const index = style({
-  fontFamily: font.serif,
-  fontStyle: 'italic',
-  fontSize: '22px',
-});
+export const index = style([
+  textSize('large'),
+  {
+    fontFamily: vars.fontFamily.serif,
+    fontStyle: 'italic',
+  },
+]);
 
 export const title = style({
   fontWeight: 300,
-  fontSize: 'clamp(26px, 3.5vw, 56px)',
+  fontSize: vars.fluidSize.medium,
   lineHeight: 1.02,
   letterSpacing: '-0.035em',
   textWrap: 'balance',
@@ -111,39 +116,47 @@ export const title = style({
   },
 });
 
-export const description = style({
-  marginTop: '.9em',
-  fontSize: '18px',
-  lineHeight: 1.4,
-  fontWeight: 400,
-  color: colors.grey,
-  maxWidth: '34em',
-  selectors: {
-    [`${row}:hover &`]: { color: palette.muted },
+export const description = style([
+  textSize('standard'),
+  {
+    marginTop: '.9em',
+    lineHeight: 1.4,
+    fontWeight: 400,
+    color: vars.foregroundColor.secondary,
+    maxWidth: '34em',
+    selectors: {
+      [`${row}:hover &`]: { color: vars.foregroundColor.muted },
+    },
   },
-});
+]);
 
-export const meta = style({
-  fontSize: '15px',
-  fontWeight: 400,
-  lineHeight: 1.5,
-});
+export const meta = style([
+  textSize('small'),
+  {
+    fontWeight: 400,
+    lineHeight: 1.5,
+  },
+]);
 
-export const date = style({
-  fontFamily: font.serif,
-  fontStyle: 'italic',
-  fontSize: '22px',
-  display: 'block',
-  marginBottom: '.3em',
-});
+export const date = style([
+  textSize('large'),
+  {
+    fontFamily: vars.fontFamily.serif,
+    fontStyle: 'italic',
+    display: 'block',
+    marginBottom: '.3em',
+  },
+]);
 
-export const tags = style({
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: '6px',
-  fontFamily: font.mono,
-  fontSize: '12px',
-});
+export const tags = style([
+  textSize('xsmall'),
+  {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '6px',
+    fontFamily: vars.fontFamily.mono,
+  },
+]);
 
 export const tag = style({
   border: '1px solid currentColor',
@@ -152,14 +165,14 @@ export const tag = style({
 });
 
 export const go = style({
-  fontSize: '3.4vw',
+  fontSize: vars.displaySize.xsmall,
   lineHeight: 1,
   justifySelf: 'end',
   transition: `rotate .6s ${ease}, translate .6s ${ease}`,
   selectors: {
     [`${row}:hover &`]: {
       rotate: '45deg',
-      color: palette.flag,
+      color: vars.foregroundColor.promote,
     },
   },
   '@media': {

@@ -12,6 +12,8 @@ export const typography = {
   fontFamily: {
     heading: 'arial,sans-serif',
     text: 'arial,sans-serif',
+    serif: 'georgia,serif',
+    mono: 'monospace',
   },
   fontMetrics: extractFontMetricsForTheme(arialMetfics),
   webFont: null as { heading: string; text: string } | null,
@@ -65,6 +67,26 @@ export const typography = {
         },
       },
     },
+  },
+  display: {
+    xxsmall: '2.6vw',
+    xsmall: '3.4vw',
+    small: '4vw',
+    medium: '6.4vw',
+    large: '7.2vw',
+    xlarge: '9vw',
+    xxlarge: '10.4vw',
+    xxxlarge: '11.4vw',
+    hero: '12.9vw',
+    giant: '27vw',
+  },
+  fluid: {
+    code: 'clamp(11px, 1.05vw, 15px)',
+    small: 'clamp(22px, 3.05vw, 46px)',
+    medium: 'clamp(26px, 3.5vw, 56px)',
+    large: 'clamp(36px, 4.4vw, 68px)',
+    xlarge: 'clamp(34px, 6vw, 100px)',
+    xxlarge: 'clamp(38px, 6.6vw, 112px)',
   },
   text: {
     large: {

@@ -1,7 +1,7 @@
 import cs from 'classnames';
 import { Link } from 'react-router';
 
-import { it } from '~/design/tokens.css';
+import { it } from '~/design/text.css';
 
 import * as styles from './Close.css';
 

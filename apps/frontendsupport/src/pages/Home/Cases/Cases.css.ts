@@ -1,6 +1,9 @@
+import { vars } from '@cutting/component-library';
 import { style } from '@vanilla-extract/css';
 
-import { ease, font, mobile, palette, reducedMotion } from '~/design/tokens.css';
+import { mobile, reducedMotion } from '~/design/media';
+import { ease } from '~/design/motion.css';
+import { textSize } from '~/design/textSize';
 
 export const item = style({
   display: 'grid',
@@ -8,7 +11,7 @@ export const item = style({
   gap: '4vw',
   alignItems: 'center',
   padding: '6vw 2.6vw',
-  borderTop: `1px solid ${palette.rule}`,
+  borderTop: `1px solid ${vars.borderColor.inverse}`,
   '@media': {
     [mobile]: { gridTemplateColumns: '1fr' },
   },
@@ -16,17 +19,19 @@ export const item = style({
 
 export const itemIn = style({});
 
-export const index = style({
-  fontFamily: font.serif,
-  fontStyle: 'italic',
-  fontSize: '22px',
-  display: 'block',
-  marginBottom: '.6em',
-});
+export const index = style([
+  textSize('large'),
+  {
+    fontFamily: vars.fontFamily.serif,
+    fontStyle: 'italic',
+    display: 'block',
+    marginBottom: '.6em',
+  },
+]);
 
 export const title = style({
   fontWeight: 300,
-  fontSize: '7.2vw',
+  fontSize: vars.displaySize.large,
   lineHeight: 0.92,
   letterSpacing: '-0.045em',
   textTransform: 'uppercase',
@@ -51,25 +56,27 @@ export const title = style({
     [`${item}:hover &`]: { translate: '1.4vw 0' },
   },
   '@media': {
-    [mobile]: { fontSize: '11vw' },
+    [mobile]: { fontSize: vars.displaySize.xxxlarge },
   },
 });
 
-export const text = style({
-  marginTop: '1.6em',
-  fontSize: '19px',
-  lineHeight: 1.45,
-  fontWeight: 400,
-  color: palette.muted,
-  maxWidth: '30em',
-});
+export const summary = style([
+  textSize('standard'),
+  {
+    marginTop: '1.6em',
+    lineHeight: 1.45,
+    fontWeight: 400,
+    color: vars.foregroundColor.muted,
+    maxWidth: '30em',
+  },
+]);
 
 export const code = style({
-  background: palette.panel,
+  background: vars.backgroundColor.panel,
   borderRadius: '22px',
   padding: '26px 28px 28px',
-  fontFamily: font.mono,
-  fontSize: 'clamp(12px, 1.05vw, 15px)',
+  fontFamily: vars.fontFamily.mono,
+  fontSize: vars.fluidSize.code,
   lineHeight: 1.85,
   opacity: 0,
   transform: 'translateY(40px) rotate(1.5deg)',
@@ -92,14 +99,14 @@ export const code = style({
 export const codeHeader = style({
   display: 'flex',
   justifyContent: 'space-between',
-  color: palette.faint,
+  color: vars.foregroundColor.faint,
   paddingBottom: '14px',
   marginBottom: '14px',
-  borderBottom: `1px solid ${palette.rule}`,
+  borderBottom: `1px solid ${vars.borderColor.inverse}`,
 });
 
 export const status = style({
-  color: palette.tick,
+  color: vars.foregroundColor.positive,
   fontWeight: 500,
 });
 
@@ -108,5 +115,5 @@ export const source = style({
 });
 
 export const note = style({
-  color: palette.flag,
+  color: vars.foregroundColor.promote,
 });
