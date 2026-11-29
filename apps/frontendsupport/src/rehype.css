@@ -38,33 +38,14 @@
   content: attr(line);
 }
 
-.remark-code-title {
-  margin-bottom: -0.6rem;
-  padding: 0.5em 1em;
-  font-family:
-    Consolas, 'Andale Mono WT', 'Andale Mono', 'Lucida Console', 'Lucida Sans Typewriter', 'DejaVu Sans Mono',
-    'Bitstream Vera Sans Mono', 'Liberation Mono', 'Nimbus Mono L', Monaco, 'Courier New', Courier, monospace;
-
-  background-color: black;
-  color: white;
-  z-index: 0;
-
-  border-top-left-radius: 0.3em;
-  border-top-right-radius: 0.3em;
-}
-
 pre[class*='language-'],
 code[class*='language-'] {
-  color: #d4d4d4;
-  font-size: 11px;
   text-shadow: none;
-  font-family: Menlo, Monaco, Consolas, 'Andale Mono', 'Ubuntu Mono', 'Courier New', monospace;
   direction: ltr;
   text-align: left;
   white-space: pre;
   word-spacing: normal;
   word-break: normal;
-  line-height: 1.5;
   -moz-tab-size: 4;
   -o-tab-size: 4;
   tab-size: 4;
@@ -72,20 +53,6 @@ code[class*='language-'] {
   -moz-hyphens: none;
   -ms-hyphens: none;
   hyphens: none;
-}
-
-@media (max-width: 740px) {
-  pre[class*='language-'],
-  code[class*='language-'] {
-    font-size: 11px;
-  }
-}
-
-@media (min-width: 740px) {
-  pre[class*='language-'],
-  code[class*='language-'] {
-    font-size: 13px;
-  }
 }
 
 pre[class*='language-']::selection,
@@ -96,43 +63,6 @@ code[class*='language-'] *::selection {
   background: #264f78;
 }
 
-@media print {
-  pre[class*='language-'],
-  code[class*='language-'] {
-    text-shadow: none;
-  }
-}
-
-pre[class*='language-'] {
-  padding: 1em;
-  margin: 0.5em 0;
-  overflow: auto;
-  background: #1e1e1e;
-}
-
-:not(pre) > code[class*='language-']:not(.code-inline) {
-  padding: 0.1em 0.3em;
-  border-radius: 0.3em;
-  color: #db4c69;
-  background: #1e1e1e;
-}
-
-.code-inline {
-  padding: 0.1em 0.3em;
-  border-radius: 0.3em;
-  background: #1e1e1e;
-  font-family: Menlo, Monaco, Consolas, 'Andale Mono', 'Ubuntu Mono', 'Courier New', monospace;
-  font-size: inherit !important;
-}
-
-:not(pre) > code:not([class*='language-']) {
-  padding: 0.1em 0.3em;
-  border-radius: 0.3em;
-  color: #db4c69;
-  background: #1e1e1e;
-  font-family: Menlo, Monaco, Consolas, 'Andale Mono', 'Ubuntu Mono', 'Courier New', monospace;
-  font-size: 0.9em;
-}
 /*********************************************************
 * Tokens
 */
@@ -358,117 +288,4 @@ pre[class*='language-'] > code[class*='language-'] {
   background: #f7ebc6;
   box-shadow: inset 5px 0 0 #f7d87c;
   z-index: 0;
-}
-
-.post blockquote,
-.post blockquote p,
-.post blockquote span {
-  color: #ffffff !important;
-}
-
-.post-content {
-  font-family: n8dl580, sans-serif;
-  font-size: 19px;
-  font-weight: 300;
-  line-height: 1.6;
-  color: rgb(169, 173, 193);
-}
-
-@media (min-width: 740px) {
-  .post-content {
-    font-size: 25px;
-    line-height: 30.85px;
-  }
-}
-
-.post-content p {
-  margin-bottom: 1.5em;
-}
-
-.post-content h2 {
-  font-size: 26px;
-  line-height: 1.3;
-  color: #ffffff;
-  margin-top: 2em;
-  margin-bottom: 0.75em;
-}
-
-.post-content h3 {
-  font-size: 22px;
-  line-height: 1.3;
-  color: #ffffff;
-  margin-top: 1.75em;
-  margin-bottom: 0.5em;
-}
-
-.post-content h4 {
-  font-size: 20px;
-  line-height: 1.3;
-  color: #ffffff;
-  margin-top: 1.5em;
-  margin-bottom: 0.5em;
-}
-
-.post-content a {
-  color: #ffffff;
-  text-decoration: underline;
-}
-
-.post-content a:hover {
-  color: #fbbf24;
-}
-
-.post-content ul,
-.post-content ol {
-  margin-bottom: 1.5em;
-  padding-left: 1.5em;
-}
-
-.post-content li {
-  margin-bottom: 0.5em;
-}
-
-.post-content ul {
-  list-style-type: disc;
-}
-
-.post-content ol {
-  list-style-type: decimal;
-}
-
-.post-content table {
-  width: 100%;
-  margin-bottom: 1.5em;
-  border-collapse: collapse;
-}
-
-.post-content th,
-.post-content td {
-  padding: 0.75em 1em;
-  text-align: left;
-  border-bottom: 1px solid #374151;
-}
-
-.post-content th {
-  color: #ffffff;
-  font-weight: 500;
-  border-bottom: 2px solid #4b5563;
-}
-
-.post-content tr:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-}
-
-@media (min-width: 740px) {
-  .post-content h2 {
-    font-size: 38px;
-  }
-
-  .post-content h3 {
-    font-size: 28px;
-  }
-
-  .post-content h4 {
-    font-size: 24px;
-  }
 }

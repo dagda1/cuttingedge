@@ -1,19 +1,13 @@
-import { Box, Stack } from '@cutting/component-library';
 import { Outlet } from 'react-router';
 
-import { ContactButtons } from '~/components/Contact/ContactButtons';
+import { SiteFooter } from '~/design/SiteFooter';
+import { SitePage } from '~/design/SitePage';
 
 export default function Services(): JSX.Element {
   return (
-    <>
+    <SitePage>
       <Outlet />
-      <Box>
-        <Stack space="large" align="center">
-          <Box marginBottom="large">
-            <ContactButtons justify="center" />
-          </Box>
-        </Stack>
-      </Box>
-    </>
+      <SiteFooter />
+    </SitePage>
   );
 }

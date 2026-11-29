@@ -1,11 +1,13 @@
 import { range } from '@cutting/util';
 import Skeleton from 'react-loading-skeleton';
 
+import { colors } from '~/design/tokens.css';
+
 export function PostsSkeleton(): JSX.Element {
   return (
     <div
       style={{
-        background: '#0E151D',
+        background: colors.ground,
         position: 'absolute',
         top: 0,
         left: 0,
@@ -19,10 +21,15 @@ export function PostsSkeleton(): JSX.Element {
       }}
     >
       <div style={{ maxWidth: '882px', margin: '0 auto' }}>
-        <Skeleton baseColor="#1a2332" highlightColor="#2a3442" height={43} style={{ marginBottom: '1rem' }} />
+        <Skeleton baseColor={colors.line} highlightColor={colors.ground} height={43} style={{ marginBottom: '1rem' }} />
         {[...range(5)].map((i) => (
           <div key={i} style={{ marginTop: '1.5rem' }}>
-            <Skeleton baseColor="#1a2332" highlightColor="#2a3442" height={105} style={{ marginBottom: '0.5rem' }} />
+            <Skeleton
+              baseColor={colors.line}
+              highlightColor={colors.ground}
+              height={105}
+              style={{ marginBottom: '0.5rem' }}
+            />
           </div>
         ))}
       </div>
