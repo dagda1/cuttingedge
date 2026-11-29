@@ -1,21 +1,24 @@
+import { vars } from '@cutting/component-library';
 import { globalStyle, style } from '@vanilla-extract/css';
 
-import { colors, font, mobile, palette } from '~/design/tokens.css';
+import { mobile } from '~/design/media';
+import { textSize } from '~/design/textSize';
 
-export const prose = style({
-  padding: '2vw 2.6vw 9vw',
-  display: 'grid',
-  gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 44em) minmax(0, 1fr)',
-  fontSize: '20px',
-  lineHeight: 1.6,
-  fontWeight: 400,
-  '@media': {
-    [mobile]: {
-      fontSize: '18px',
-      gridTemplateColumns: '0 minmax(0, 1fr) 0',
+export const prose = style([
+  textSize('large'),
+  {
+    padding: '2vw 2.6vw 9vw',
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 44em) minmax(0, 1fr)',
+    lineHeight: 1.6,
+    fontWeight: 400,
+    '@media': {
+      [mobile]: {
+        gridTemplateColumns: '0 minmax(0, 1fr) 0',
+      },
     },
   },
-});
+]);
 
 globalStyle(`${prose} > *`, {
   gridColumn: 2,
@@ -33,21 +36,21 @@ globalStyle(`${prose} > p:first-child`, {
 });
 
 globalStyle(`${prose} h2`, {
-  fontFamily: font.serif,
+  fontFamily: vars.fontFamily.serif,
   fontStyle: 'italic',
   fontWeight: 400,
-  fontSize: 'clamp(36px, 4.4vw, 68px)',
+  fontSize: vars.fluidSize.large,
   lineHeight: 1,
   letterSpacing: '-0.02em',
   margin: '1.3em 0 .5em',
   gridColumn: '1 / -1',
   paddingTop: '.5em',
-  borderTop: `1px solid ${colors.line}`,
+  borderTop: `1px solid ${vars.borderColor.standard}`,
 });
 
 globalStyle(`${prose} h3, ${prose} h4`, {
   fontWeight: 500,
-  fontSize: '15px',
+  ...textSize('small'),
   letterSpacing: '.14em',
   textTransform: 'uppercase',
   margin: '2.2em 0 .9em',
@@ -61,7 +64,7 @@ globalStyle(`${prose} a`, {
 });
 
 globalStyle(`${prose} a:hover`, {
-  color: palette.flag,
+  color: vars.foregroundColor.promote,
 });
 
 globalStyle(`${prose} :is(h2, h3, h4) a`, {
@@ -73,7 +76,7 @@ globalStyle(`${prose} strong`, {
 });
 
 globalStyle(`${prose} code`, {
-  fontFamily: font.mono,
+  fontFamily: vars.fontFamily.mono,
   fontSize: '.84em',
   background: 'color-mix(in srgb, currentColor 10%, transparent)',
   padding: '.12em .4em',
@@ -85,9 +88,9 @@ globalStyle(`${prose} :not(pre) > code, ${prose} :not(pre) > code *`, {
 });
 
 globalStyle(`${prose} blockquote`, {
-  fontFamily: font.serif,
+  fontFamily: vars.fontFamily.serif,
   fontStyle: 'italic',
-  fontSize: 'clamp(28px, 3vw, 44px)',
+  fontSize: vars.fluidSize.small,
   lineHeight: 1.1,
   margin: '.8em 0 .5em',
   paddingLeft: '1em',
@@ -96,7 +99,7 @@ globalStyle(`${prose} blockquote`, {
 
 globalStyle(`${prose} blockquote::before`, {
   content: '"* "',
-  fontFamily: font.sans,
+  fontFamily: vars.fontFamily.text,
   fontStyle: 'normal',
 });
 
@@ -105,14 +108,14 @@ globalStyle(`${prose} blockquote p`, {
 });
 
 globalStyle(`${prose} pre`, {
-  background: palette.panel,
-  color: palette.white,
+  background: vars.backgroundColor.panel,
+  color: vars.foregroundColor.inverse,
   borderRadius: '22px',
   padding: '26px 28px 28px',
   margin: '.4em 0 1.6em',
   overflowX: 'auto',
-  fontFamily: font.mono,
-  fontSize: '14.5px',
+  fontFamily: vars.fontFamily.mono,
+  ...textSize('small'),
   lineHeight: 1.85,
 });
 
@@ -144,7 +147,7 @@ globalStyle(`${prose} table`, {
 globalStyle(`${prose} th, ${prose} td`, {
   padding: '.75em 1em',
   textAlign: 'left',
-  borderBottom: `1px solid ${colors.line}`,
+  borderBottom: `1px solid ${vars.borderColor.standard}`,
 });
 
 globalStyle(`${prose} th`, {

@@ -1,7 +1,7 @@
 import cs from 'classnames';
 import { Link } from 'react-router';
 
-import { it, label } from '~/design/tokens.css';
+import { it, label } from '~/design/text.css';
 
 import type { PostData } from '../../types/post';
 import { PostDate, Tags } from './PostMeta';

@@ -130,6 +130,8 @@ export const makeTheme = (customTokens: DeepPartial<Tokens> = {}) => {
     width: tokens.width,
     inputWidth: tokens.inputWidth,
     textSize,
+    displaySize: tokens.typography.display,
+    fluidSize: tokens.typography.fluid,
     headingLevel: mapValues(tokens.typography.heading.level, (definition) =>
       fontSizeToCapHeight(tokens.grid, definition, tokens.typography.fontMetrics),
     ),

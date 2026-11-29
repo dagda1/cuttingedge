@@ -1,6 +1,8 @@
+import { vars } from '@cutting/component-library';
 import { style } from '@vanilla-extract/css';
 
-import { ease } from '~/design/tokens.css';
+import { ease } from '~/design/motion.css';
+import { textSize } from '~/design/textSize';
 
 export const close = style({
   padding: '6vw 2.6vw 5vw',
@@ -8,7 +10,7 @@ export const close = style({
 
 export const title = style({
   fontWeight: 300,
-  fontSize: '11.4vw',
+  fontSize: vars.displaySize.xxxlarge,
   lineHeight: 0.9,
   letterSpacing: '-0.045em',
   textTransform: 'uppercase',
@@ -56,17 +58,19 @@ export const goArrow = style({
   },
 });
 
-export const foot = style({
-  display: 'flex',
-  justifyContent: 'space-between',
-  alignItems: 'flex-end',
-  gap: '3vw',
-  flexWrap: 'wrap',
-  marginTop: '6vw',
-  fontSize: '19px',
-  fontWeight: 400,
-  lineHeight: 1.4,
-});
+export const foot = style([
+  textSize('standard'),
+  {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'flex-end',
+    gap: '3vw',
+    flexWrap: 'wrap',
+    marginTop: '6vw',
+    fontWeight: 400,
+    lineHeight: 1.4,
+  },
+]);
 
 export const footText = style({
   maxWidth: '24em',

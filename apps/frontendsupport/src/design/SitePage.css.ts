@@ -1,12 +1,13 @@
+import { vars } from '@cutting/component-library';
 import { globalStyle, style } from '@vanilla-extract/css';
 
-import { colors, font, reducedMotion } from './tokens.css';
+import { mobile, reducedMotion } from './media';
 
 export const page = style({
   minWidth: 0,
-  background: colors.ground,
-  color: colors.ink,
-  fontFamily: font.sans,
+  background: vars.backgroundColor.body,
+  color: vars.foregroundColor.neutral,
+  fontFamily: vars.fontFamily.text,
   fontWeight: 300,
   WebkitFontSmoothing: 'antialiased',
   transition: 'background .5s, color .5s',
@@ -22,10 +23,6 @@ globalStyle(`:where(${page}) *`, {
 globalStyle(`:where(${page}) a`, {
   color: 'inherit',
   textDecoration: 'none',
-});
-
-globalStyle(`html:has(${page}), body:has(${page})`, {
-  background: `${colors.ground} !important`,
 });
 
 globalStyle(`body:has(${page})`, {
@@ -48,5 +45,12 @@ globalStyle(`${page} *, ${page} *::before, ${page} *::after`, {
       animation: 'none !important',
       transition: 'none !important',
     },
+  },
+});
+
+export const content = style({
+  padding: '12vw 2.6vw 6vw',
+  '@media': {
+    [mobile]: { paddingTop: '30vw' },
   },
 });

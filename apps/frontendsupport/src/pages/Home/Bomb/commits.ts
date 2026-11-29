@@ -1,3 +1,5 @@
+import { vars } from '@cutting/component-library';
+
 export interface Commit {
   message: string;
   lines: number;
@@ -61,4 +63,9 @@ export const scraps: readonly string[] = [
   'export default',
 ];
 
-export const scrapColors: readonly string[] = ['#f5f5f3', '#ff5a1f', '#2fd47e', '#f5f5f3'];
+export const scrapColors: readonly string[] = [
+  vars.foregroundColor.inverse,
+  vars.foregroundColor.promote,
+  vars.foregroundColor.positive,
+  vars.foregroundColor.inverse,
+];

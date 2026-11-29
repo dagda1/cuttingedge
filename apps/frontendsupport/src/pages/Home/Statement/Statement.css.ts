@@ -1,17 +1,19 @@
+import { vars } from '@cutting/component-library';
 import { style } from '@vanilla-extract/css';
 
-import { ease, font, palette, reducedMotion } from '~/design/tokens.css';
+import { reducedMotion } from '~/design/media';
+import { ease } from '~/design/motion.css';
 
 export const statement = style({
   padding: '14vw 2.6vw 8vw',
-  fontSize: '10.4vw',
+  fontSize: vars.displaySize.xxlarge,
   lineHeight: 0.93,
   letterSpacing: '-0.045em',
   textTransform: 'uppercase',
 });
 
 export const goal = style({
-  borderTop: `1px solid ${palette.rule}`,
+  borderTop: `1px solid ${vars.borderColor.inverse}`,
   paddingTop: '9vw',
   paddingBottom: '9vw',
 });
@@ -47,7 +49,7 @@ export const inline = style({
 });
 
 export const footnote = style({
-  fontFamily: font.sans,
+  fontFamily: vars.fontFamily.text,
   fontSize: '.35em',
   verticalAlign: '.9em',
 });

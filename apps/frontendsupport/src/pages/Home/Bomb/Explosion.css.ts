@@ -1,6 +1,9 @@
+import { vars } from '@cutting/component-library';
 import { style } from '@vanilla-extract/css';
 
-import { ease, font, mobile, nudge, palette } from '~/design/tokens.css';
+import { mobile } from '~/design/media';
+import { ease, nudge } from '~/design/motion.css';
+import { textSize } from '~/design/textSize';
 
 import { boomed } from './Bomb.css';
 
@@ -12,7 +15,7 @@ export const ring = style({
   height: '10px',
   margin: '-5px',
   borderRadius: '50%',
-  border: `3px solid ${palette.flag}`,
+  border: `3px solid ${vars.foregroundColor.promote}`,
   opacity: 0,
   pointerEvents: 'none',
 });
@@ -30,8 +33,8 @@ export const bit = style({
   position: 'absolute',
   left: '50%',
   top: '57%',
-  fontFamily: font.mono,
-  fontSize: 'clamp(11px, 1.1vw, 16px)',
+  fontFamily: vars.fontFamily.mono,
+  fontSize: vars.fluidSize.code,
   whiteSpace: 'nowrap',
   pointerEvents: 'none',
   opacity: 0,
@@ -58,40 +61,42 @@ export const boomText = style({
 });
 
 export const boomWord = style({
-  fontFamily: font.serif,
+  fontFamily: vars.fontFamily.serif,
   fontStyle: 'italic',
   fontWeight: 400,
-  fontSize: '27vw',
+  fontSize: vars.displaySize.giant,
   lineHeight: 0.8,
   letterSpacing: '-0.04em',
   display: 'block',
 });
 
 export const boomLine = style({
-  fontSize: '2.6vw',
+  fontSize: vars.displaySize.xxsmall,
   letterSpacing: '-0.02em',
   marginTop: '1.2vw',
   '@media': {
-    [mobile]: { fontSize: '4.4vw' },
+    [mobile]: { fontSize: vars.displaySize.small },
   },
 });
 
-export const cue = style({
-  position: 'absolute',
-  left: 0,
-  right: 0,
-  bottom: '3.5%',
-  textAlign: 'center',
-  fontSize: '13px',
-  fontWeight: 500,
-  letterSpacing: '.14em',
-  textTransform: 'uppercase',
-  zIndex: 4,
-  transition: 'opacity .4s',
-  selectors: {
-    [`${boomed} &`]: { opacity: 0 },
+export const cue = style([
+  textSize('xsmall'),
+  {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: '3.5%',
+    textAlign: 'center',
+    fontWeight: 500,
+    letterSpacing: '.14em',
+    textTransform: 'uppercase',
+    zIndex: 4,
+    transition: 'opacity .4s',
+    selectors: {
+      [`${boomed} &`]: { opacity: 0 },
+    },
   },
-});
+]);
 
 export const cueText = style({
   display: 'inline-block',

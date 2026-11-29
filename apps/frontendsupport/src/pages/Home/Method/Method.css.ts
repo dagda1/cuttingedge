@@ -1,6 +1,9 @@
+import { vars } from '@cutting/component-library';
 import { keyframes, style } from '@vanilla-extract/css';
 
-import { ease, font, mobile, palette, reducedMotion } from '~/design/tokens.css';
+import { mobile, reducedMotion } from '~/design/media';
+import { ease } from '~/design/motion.css';
+import { textSize } from '~/design/textSize';
 
 const slide = keyframes({
   to: { transform: 'translateX(-50%)' },
@@ -9,10 +12,10 @@ const slide = keyframes({
 export const marquee = style({
   overflow: 'hidden',
   whiteSpace: 'nowrap',
-  borderTop: `1px solid ${palette.rule}`,
-  borderBottom: `1px solid ${palette.rule}`,
+  borderTop: `1px solid ${vars.borderColor.inverse}`,
+  borderBottom: `1px solid ${vars.borderColor.inverse}`,
   padding: '2.2vw 0 2.8vw',
-  fontSize: '9vw',
+  fontSize: vars.displaySize.xlarge,
   lineHeight: 1,
   letterSpacing: '-0.04em',
 });
@@ -26,7 +29,7 @@ export const track = style({
 });
 
 export const dash = style({
-  fontFamily: font.sans,
+  fontFamily: vars.fontFamily.text,
   fontWeight: 300,
   padding: '0 .28em',
 });
@@ -63,31 +66,31 @@ export const step = style({
   },
 });
 
-export const stepIndex = style({
-  fontSize: '22px',
-});
+export const stepIndex = style([textSize('large'), {}]);
 
 export const stepTitle = style({
   fontWeight: 300,
-  fontSize: '4vw',
+  fontSize: vars.displaySize.small,
   letterSpacing: '-0.04em',
   textTransform: 'uppercase',
   lineHeight: 1,
   margin: '.25em 0 .45em',
   '@media': {
-    [mobile]: { fontSize: '9vw' },
+    [mobile]: { fontSize: vars.displaySize.xlarge },
   },
 });
 
-export const stepText = style({
-  fontSize: '19px',
-  lineHeight: 1.45,
-  fontWeight: 400,
-  color: palette.muted,
-  maxWidth: '22em',
-});
+export const stepText = style([
+  textSize('standard'),
+  {
+    lineHeight: 1.45,
+    fontWeight: 400,
+    color: vars.foregroundColor.muted,
+    maxWidth: '22em',
+  },
+]);
 
 export const promise = style({
-  color: palette.white,
+  color: vars.foregroundColor.inverse,
   fontWeight: 500,
 });

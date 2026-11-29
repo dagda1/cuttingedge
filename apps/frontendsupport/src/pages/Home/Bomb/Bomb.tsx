@@ -1,7 +1,7 @@
 import cs from 'classnames';
 import { useEffect, useRef, useState } from 'react';
 
-import { label } from '~/design/tokens.css';
+import { label } from '~/design/text.css';
 import { usePrefersReducedMotion } from '~/design/usePrefersReducedMotion';
 
 import { formatNumber } from '../viewport';
@@ -114,7 +114,7 @@ export function Bomb(): JSX.Element {
         </div>
         <div className={explosion.boomText}>
           <b className={explosion.boomWord}>Boom.</b>
-          <span className={explosion.boomLine}>97% coverage. Nobody looked underneath.</span>
+          <span className={explosion.boomLine}>97% test coverage. Nobody looked underneath.</span>
         </div>
         <div className={explosion.flash} ref={flash} />
         <div ref={bits} aria-hidden="true" />

@@ -1,6 +1,8 @@
+import { vars } from '@cutting/component-library';
 import { createVar, fallbackVar, keyframes, style } from '@vanilla-extract/css';
 
-import { colors, ease, font, mobile, palette } from '~/design/tokens.css';
+import { mobile } from '~/design/media';
+import { ease } from '~/design/motion.css';
 
 import { vh } from '../Home.css';
 
@@ -9,7 +11,6 @@ export const heat = createVar();
 
 const size = fallbackVar(diameter, '180px');
 const warmth = fallbackVar(heat, '0');
-const monoSize = 'clamp(11px, 1.02vw, 15px)';
 
 export const pin = style({
   height: `calc(${vh} * 1.9)`,
@@ -21,13 +22,13 @@ export const stage = style({
   position: 'sticky',
   top: 0,
   overflow: 'hidden',
-  background: colors.ground,
-  color: colors.ink,
+  background: vars.backgroundColor.body,
+  color: vars.foregroundColor.neutral,
 });
 
 export const boomed = style({
-  background: palette.black,
-  color: palette.white,
+  background: vars.backgroundColor.inverse,
+  color: vars.foregroundColor.inverse,
 });
 
 const hiddenWhenBoomed = {
@@ -45,8 +46,8 @@ export const feed = style({
   flexDirection: 'column',
   justifyContent: 'flex-end',
   overflow: 'hidden',
-  fontFamily: font.mono,
-  fontSize: monoSize,
+  fontFamily: vars.fontFamily.mono,
+  fontSize: vars.fluidSize.code,
   WebkitMaskImage: 'linear-gradient(transparent, #000 35%)',
   maskImage: 'linear-gradient(transparent, #000 35%)',
   selectors: hiddenWhenBoomed,
@@ -79,7 +80,7 @@ export const latestCommit = style({
 });
 
 export const passed = style({
-  color: palette.pass,
+  color: vars.foregroundColor.pass,
   fontWeight: 500,
 });
 
@@ -111,21 +112,21 @@ export const tallyLabel = style({
 export const tallyValue = style({
   display: 'block',
   fontWeight: 300,
-  fontSize: '6.4vw',
+  fontSize: vars.displaySize.medium,
   lineHeight: 1,
   letterSpacing: '-0.05em',
   fontVariantNumeric: 'tabular-nums',
   margin: '.06em 0 .12em',
   '@media': {
-    [mobile]: { fontSize: '13vw' },
+    [mobile]: { fontSize: vars.displaySize.hero },
   },
 });
 
 export const tallyChecks = style({
-  fontFamily: font.mono,
-  fontSize: monoSize,
+  fontFamily: vars.fontFamily.mono,
+  fontSize: vars.fluidSize.code,
   lineHeight: 1.7,
-  color: palette.pass,
+  color: vars.foregroundColor.pass,
 });
 
 export const bombWrap = style({
@@ -143,7 +144,7 @@ export const bomb = style({
   position: 'absolute',
   inset: 0,
   borderRadius: '50%',
-  background: `radial-gradient(circle at 50% 52%, #ffb08a 0, ${palette.flag} calc(${warmth} * 30%), #000 calc(${warmth} * 74% + 1%))`,
+  background: `radial-gradient(circle at 50% 52%, #ffb08a 0, ${vars.foregroundColor.promote} calc(${warmth} * 30%), #000 calc(${warmth} * 74% + 1%))`,
 });
 
 export const fuse = style({
@@ -171,7 +172,7 @@ const flicker = keyframes({
 });
 
 export const spark = style({
-  fill: palette.flag,
+  fill: vars.foregroundColor.promote,
   animation: `${flicker} .12s steps(2) infinite`,
   transformBox: 'fill-box',
   transformOrigin: 'center',
