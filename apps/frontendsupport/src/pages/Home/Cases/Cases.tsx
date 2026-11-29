@@ -19,8 +19,9 @@ const cases: readonly CaseStudy[] = [
     text: 'Thousands of them, and a coverage report in the high nineties. Coverage only counts the lines a test runs, so tests that check nothing still score. Delete the feature and every one still passes.',
     file: 'Checkout.test.tsx',
     status: '✓ passed · 97% covered',
-    source: "it('renders checkout', () => {\n  render(<Checkout />);\n  expect(true).toBe(true);\n});\n",
-    note: '// asserts nothing',
+    source:
+      "vi.mock('./useCheckout', () => ({\n  useCheckout: () => ({ total: '£42.00' }),\n}));\n\nit('shows the total', () => {\n  render(<Checkout />);\n  expect(screen.getByText('£42.00')).toBeVisible();\n});\n",
+    note: '// tests the mock, not the checkout',
   },
   {
     title: 'Duplication',
@@ -33,18 +34,20 @@ const cases: readonly CaseStudy[] = [
   {
     title: 'Bloat',
     text: 'Nothing gets deleted, because nothing looks wrong. Dead components, spare dependencies and abandoned abstractions pile up until nobody can say what is safe to remove.',
-    file: 'InvoiceRow.tsx',
+    file: 'price.ts',
     status: '✓ passed',
-    source: "import moment from 'moment';\nimport dayjs from 'dayjs';\nimport { format } from 'date-fns';\n",
-    note: '// three libraries, one date',
+    source:
+      "function getPrice(item?: Item | null): number {\n  if (!item) return 0;\n  const price = item?.price ?? item?.amount ?? 0;\n  if (typeof price === 'string') {\n    return parseFloat(price) || 0;\n  }\n  return price;\n}\n",
+    note: '// Item.price is a required number',
   },
   {
     title: 'Slow sites',
     text: "It flies on the developer's laptop. On a customer's phone it is megabytes of JavaScript, request waterfalls and components that re-render on every keystroke.",
-    file: 'useUser.ts',
+    file: 'Search.tsx',
     status: '✓ passed',
-    source: "useEffect(() => {\n  fetch('/api/user')\n    .then((r) => r.json())\n    .then(setUser);\n}, [user]);\n",
-    note: '// refetches every time it succeeds',
+    source:
+      'const [results, setResults] = useState([]);\n\nuseEffect(() => {\n  setResults(products.filter(matches(query)));\n}, [products, query]);\n',
+    note: '// two renders for every keystroke',
   },
 ];
 

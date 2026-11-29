@@ -21,6 +21,8 @@ export const hero = style({
 });
 
 export const title = style({
+  alignSelf: 'center',
+  maxWidth: '100%',
   fontWeight: 300,
   fontSize: `min(${vars.displaySize.hero}, calc(${vh} * .2))`,
   lineHeight: 0.9,

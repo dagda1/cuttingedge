@@ -1,34 +1,27 @@
-import {
-  Box,
-  C2Testimonial,
-  DSTestimonial,
-  Heading,
-  PageBlock,
-  Redhatestimonial,
-  Stack,
-} from '@cutting/component-library';
+import { Box, C2Testimonial, DSTestimonial, PageBlock, Redhatestimonial } from '@cutting/component-library';
 
 import { ContactButtons } from '~/components/Contact/ContactButtons';
+import { PageTitle } from '~/design/PageTitle';
+import * as styles from '~/design/pageTitle.css';
 import { content } from '~/design/SitePage.css';
 
 export default function Testimonials(): JSX.Element {
   return (
-    <div className={content}>
-      <Box display="flex" justifyContent="center">
+    <section className={content}>
+      <PageTitle lead="Testimonials" />
+      <div className={styles.foot}>
+        <p className={styles.footText}>The true measure of success.</p>
+      </div>
+      <Box display="flex" justifyContent="center" className={styles.body}>
         <PageBlock>
-          <Stack space="large">
-            <Heading center level="1">
-              Testimonials: The True Measure of Success
-            </Heading>
-            <Box>
-              <DSTestimonial />
-              <C2Testimonial />
-              <Redhatestimonial />
-              <ContactButtons justify="center" />
-            </Box>
-          </Stack>
+          <DSTestimonial />
+          <C2Testimonial />
+          <Redhatestimonial />
         </PageBlock>
       </Box>
-    </div>
+      <div className={styles.actions}>
+        <ContactButtons justify="center" />
+      </div>
+    </section>
   );
 }

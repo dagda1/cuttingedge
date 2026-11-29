@@ -4,7 +4,14 @@ import { useInView } from '~/design/useInView';
 
 import * as styles from './Problems.css';
 
-const problems = ['Bloated codebases', 'Duplication everywhere', 'Slow pages', 'Tests that test nothing'];
+const problems = [
+  'Bloated codebases',
+  'Duplication everywhere',
+  'Slow pages',
+  'Tests that test nothing',
+  'Long CI runs',
+  'More code, more problems',
+];
 
 export function Problems(): JSX.Element {
   const [ref, inView] = useInView<HTMLUListElement>(0.4);

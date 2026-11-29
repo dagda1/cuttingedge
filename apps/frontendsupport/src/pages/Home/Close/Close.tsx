@@ -18,7 +18,6 @@ export function Close(): JSX.Element {
       </h2>
       <div className={styles.foot}>
         <p className={styles.footText}>A clean codebase, so your AI writes clean code. Start with a free call.</p>
-        <p className={styles.footText}>paul@frontendrescue.com</p>
       </div>
     </section>
   );
