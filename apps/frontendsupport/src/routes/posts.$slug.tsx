@@ -88,7 +88,7 @@ export default function PostRoute(): JSX.Element | null {
       <p className={styles.offer}>
         A clean codebase, so your AI writes clean code.{' '}
         <Link className={styles.offerLink} to="/contact">
-          Start with a free call
+          Book a call
         </Link>
         .
       </p>
