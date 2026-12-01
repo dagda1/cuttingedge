@@ -35,7 +35,6 @@ The main configurable options are:
 - `cpu`: CPU units (0.25, 0.5, 1, 2, 4)
 - `memory`: Memory allocation (0.5GB to 12GB)
 - `environment_variables`: Environment variables for your application
-- `image_tag`: Docker image tag (default: "latest")
 
 ## Outputs
 
