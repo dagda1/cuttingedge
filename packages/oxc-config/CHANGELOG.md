@@ -1,5 +1,11 @@
 # @cutting/eslint-config
 
+## 1.2.2
+
+### Patch Changes
+
+- af9e59e: update oxc dependencies
+
 ## 1.2.1
 
 ### Patch Changes
