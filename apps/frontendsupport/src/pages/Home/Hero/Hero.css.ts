@@ -128,7 +128,11 @@ export const last = style({
   '@media': {
     [mobile]: {
       marginBottom: '4vw',
-      '::after': { content: '"\\00a0↓"' },
+      '::after': {
+        content: '"\\00a0↓"',
+        display: 'inline-block',
+        animation: `${nudge} 2.2s ease-in-out infinite`,
+      },
     },
   },
 });
