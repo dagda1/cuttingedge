@@ -1,3 +1,5 @@
+import 'katex/dist/katex.min.css';
+
 import { Image } from '@unpic/react';
 import cs from 'classnames';
 import { useEffect, useState } from 'react';
