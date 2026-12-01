@@ -47,7 +47,7 @@ globalStyle(`${actions} > div > div`, {
 
 globalStyle(button, {
   width: 'auto',
-  padding: '0 0 .1em',
+  padding: '0 0 .25em',
   border: 'none',
   borderBottom: '.045em solid currentColor',
   borderRadius: 0,
