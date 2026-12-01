@@ -72,14 +72,9 @@ export const countTile = style({
   alignItems: 'center',
   justifyContent: 'center',
   paddingBottom: '.16em',
-});
-
-export const countValue = style({
-  fontSize: '.34em',
-  fontWeight: 500,
-  letterSpacing: '-0.04em',
-  lineHeight: 0.9,
-  color: vars.foregroundColor.promote,
+  '@media': {
+    [mobile]: { paddingBottom: '.39em' },
+  },
 });
 
 export const countLabel = style({
@@ -87,6 +82,9 @@ export const countLabel = style({
   padding: '0 0 .2em',
   textAlign: 'center',
   color: vars.foregroundColor.positive,
+  '@media': {
+    [mobile]: { fontSize: '.095em' },
+  },
 });
 
 export const countStrip = style({
@@ -104,6 +102,14 @@ export const countStrip = style({
   letterSpacing: '.06em',
   background: vars.foregroundColor.promote,
   color: vars.backgroundColor.inverse,
+  '@media': {
+    [mobile]: {
+      fontSize: '.11em',
+      lineHeight: 1.2,
+      padding: '.55em 1em .6em',
+      textWrap: 'balance',
+    },
+  },
 });
 
 export const slowValue = style({

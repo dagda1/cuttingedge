@@ -68,8 +68,7 @@ export function CountTile(): JSX.Element {
   return (
     <span className={cs(styles.tile, styles.countTile)} aria-hidden="true">
       <small className={cs(styles.tileText, styles.countLabel)}>✓ {formatNumber(count)} tests passed</small>
-      <strong className={styles.countValue}>0</strong>
-      <em className={styles.countStrip}>actually test anything</em>
+      <em className={styles.countStrip}>zero actually test anything</em>
     </span>
   );
 }

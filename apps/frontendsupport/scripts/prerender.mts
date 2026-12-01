@@ -1,6 +1,7 @@
 import { extractRoutePaths, prerenderSite, type SiteMeta } from '@cutting/devtools/prerender.ts';
-import { readFile } from 'fs/promises';
-import { dirname, join } from 'path';
+import Beasties from 'beasties';
+import { readdir, readFile, writeFile } from 'fs/promises';
+import { basename, dirname, join } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -34,3 +35,18 @@ await prerenderSite({
     return match ? postMeta.get(match[1]) : undefined;
   },
 });
+
+async function inlineCriticalCss(): Promise<void> {
+  const beasties = new Beasties({ path: clientDir, publicPath: '/', preload: 'media', inlineFonts: true });
+  const files = await readdir(clientDir, { recursive: true });
+  const pages = files.filter((file) => basename(file) === 'index.html');
+
+  for (const page of pages) {
+    const target = join(clientDir, page);
+    const html = await readFile(target, 'utf-8');
+
+    await writeFile(target, await beasties.process(html), 'utf-8');
+  }
+}
+
+await inlineCriticalCss();

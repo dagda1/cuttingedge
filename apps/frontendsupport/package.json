@@ -76,6 +76,7 @@
     "@vanilla-extract/dynamic": "2.1.5",
     "@vanilla-extract/sprinkles": "1.7.1",
     "@vanilla-extract/vite-plugin": "5.2.6",
+    "beasties": "^0.5.7",
     "browserslist": "^4.29.6",
     "gray-matter": "^4.0.3",
     "js-yaml": "^5.5.0",
