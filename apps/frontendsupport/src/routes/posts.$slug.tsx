@@ -86,7 +86,7 @@ export default function PostRoute(): JSX.Element | null {
       )}
       <article className={prose} dangerouslySetInnerHTML={{ __html: postData.html }} />
       <p className={styles.offer}>
-        A clean codebase, so your AI writes clean code.{' '}
+        AI needs good code to write good code.{' '}
         <Link className={styles.offerLink} to="/contact">
           Book a call
         </Link>

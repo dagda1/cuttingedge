@@ -17,7 +17,8 @@
     "watch": "pnpm tsc -b ./tsconfig.packages.json --watch",
     "ci:version": "changeset version && pnpm install --no-frozen-lockfile",
     "prerelease": "pnpm clean && pnpm install --no-frozen-lockfile && pnpm run build",
-    "release": "pnpm run prerelease && changeset publish && git push --follow-tags"
+    "release": "pnpm run prerelease && changeset publish && git push --follow-tags",
+    "knip:fix": "knip --fix --fix-type files,exports,types --allow-remove-files -F --no-exit-code"
   },
   "dependencies": {
     "@capsizecss/core": "4.1.3",
@@ -39,7 +40,7 @@
     "d3-shape": "3.2.1",
     "dayjs": "1.11.23",
     "history": "5.3.0",
-    "immer": "11.2.13",
+    "immer": "11.2.14",
     "react": "19.3.1",
     "react-calendly": "4.4.0",
     "react-device-detect": "2.2.3",
@@ -71,10 +72,11 @@
     "husky": "9.1.7",
     "jscpd": "^5.4.3",
     "jsdom": "31.0.1",
+    "knip": "^6.49.0",
     "lint-staged": "17.6.3",
     "node-fetch": "3.3.2",
-    "oxfmt": "0.80.0",
-    "oxlint": "1.95.0",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
     "turbo": "2.11.13",
     "typescript": "7.0.2",
     "vite": "8.4.0",

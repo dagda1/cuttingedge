@@ -75,17 +75,18 @@ export const countTile = style({
 });
 
 export const countValue = style({
-  fontSize: '.2em',
+  fontSize: '.34em',
   fontWeight: 500,
   letterSpacing: '-0.04em',
-  lineHeight: 1,
-  color: vars.foregroundColor.positive,
+  lineHeight: 0.9,
+  color: vars.foregroundColor.promote,
 });
 
 export const countLabel = style({
   position: 'static',
-  padding: '.5em 0 0',
+  padding: '0 0 .2em',
   textAlign: 'center',
+  color: vars.foregroundColor.positive,
 });
 
 export const countStrip = style({

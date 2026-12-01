@@ -74,11 +74,11 @@ export function Blocked(): JSX.Element {
     <section
       ref={ref}
       className={styles.gate}
-      aria-label="A commit written by AI fails six checks, the AI fixes each one, and the commit passes"
+      aria-label="A pull request written by AI fails six checks, the AI fixes each one, and the merge is approved"
     >
       <div className={styles.terminal} aria-hidden="true">
         <div>
-          $ git commit -m &quot;add order search&quot; <span className={styles.author}>written by your AI</span>
+          pull request: add order search <span className={styles.author}>written by your AI</span>
         </div>
         {checks.map((check, index) => {
           const isFixed = index < fixed;
@@ -103,7 +103,7 @@ export function Blocked(): JSX.Element {
         aria-hidden="true"
       >
         <span className={styles.verdictText}>
-          <span className={it}>Commit</span> {passed ? 'passes.' : 'blocked.'}
+          <span className={it}>Merge</span> {passed ? 'approved.' : 'blocked.'}
         </span>
       </p>
     </section>
