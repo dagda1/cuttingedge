@@ -18,6 +18,7 @@ export interface PrerenderSiteOptions {
   exclude?: string[];
   resolveMeta?: (path: string) => Promise<Partial<SiteMeta> | undefined> | Partial<SiteMeta> | undefined;
   viewport?: { width: number; height: number };
+  render?: (path: string) => Promise<string> | string;
 }
 
 export function parseConstants(source: string): Record<string, string> {
@@ -74,6 +75,30 @@ function outputPath(clientDir: string, path: string): string {
   return join(clientDir, segment, 'index.html');
 }
 
+interface FillTemplateOptions {
+  template: string;
+  values: Record<string, string>;
+  title: string;
+  path: string;
+  render: PrerenderSiteOptions['render'];
+}
+
+async function fillTemplate({ template, values, title, path, render }: FillTemplateOptions): Promise<string> {
+  let html = template;
+  for (const [key, value] of Object.entries(values)) {
+    html = setMeta(html, key, value);
+  }
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
+
+  if (!render) {
+    return html;
+  }
+
+  const appHtml = await render(path);
+
+  return html.replace('<!--app-html-->', () => appHtml);
+}
+
 export async function prerenderSite({
   clientDir,
   baseUrl,
@@ -82,6 +107,7 @@ export async function prerenderSite({
   exclude = [],
   resolveMeta,
   viewport = { width: 1200, height: 630 },
+  render,
 }: PrerenderSiteOptions): Promise<void> {
   const excluded = new Set(exclude.map(normalize));
   const { default: express } = await import('express');
@@ -94,7 +120,7 @@ export async function prerenderSite({
 
   const app = express();
   app.use(serveStatic(clientDir, { index: ['index.html'] }));
-  app.use((_req, res) => res.sendFile(join(clientDir, 'index.html')));
+  app.use((_req, res) => res.type('html').send(template));
   const server = createServer(app);
   await new Promise<void>((resolve) => server.listen(0, resolve));
   const port = (server.address() as AddressInfo).port;
@@ -162,11 +188,7 @@ export async function prerenderSite({
         'twitter:image:src': image,
       };
 
-      let html = template;
-      for (const [key, value] of Object.entries(values)) {
-        html = setMeta(html, key, value);
-      }
-      html = html.replace(/<title>[^<]*<\/title>/, `<title>${meta.title}</title>`);
+      const html = await fillTemplate({ template, values, title: meta.title, path, render });
 
       const target = outputPath(clientDir, path);
       await mkdir(dirname(target), { recursive: true });
