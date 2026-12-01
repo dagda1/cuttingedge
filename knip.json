@@ -1,0 +1,27 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/**/*.ts", "setupTests.ts"]
+    }
+  },
+  "ignore": [
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.stories.tsx",
+    "**/*.mts",
+    "**/public/**",
+    "**/mockServiceWorker.js",
+    ".github/**"
+  ],
+  "ignoreDependencies": [
+    "@types/*",
+    "typescript",
+    "vite",
+    "vitest",
+    "storybook",
+    "d3-selection",
+    "d3-transition",
+    "markdown-to-jsx"
+  ]
+}

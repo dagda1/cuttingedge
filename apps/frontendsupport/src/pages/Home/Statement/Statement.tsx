@@ -48,17 +48,18 @@ export function GoalStatement(): JSX.Element {
   return (
     <section className={cs(styles.statement, styles.goal)}>
       <Row>
-        <span className={cs(it, styles.slide)}>AI needs</span>
+        <span className={cs(it, styles.slide)}>One bad</span>
       </Row>
       <Row>
-        <span className={styles.slide}>clean code</span>
+        <span className={styles.slide}>pattern.</span>
       </Row>
       <Row>
-        <span className={cs(it, styles.slide)}>to write</span>
+        <span className={cs(it, styles.slide)}>The agent</span>
       </Row>
       <Row>
-        <span className={styles.slide}>clean code.</span>
+        <span className={styles.slide}>amplifies it.</span>
       </Row>
+      <p className={styles.sub}>* AI needs good code to write good code.</p>
     </section>
   );
 }

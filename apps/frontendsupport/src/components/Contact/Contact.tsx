@@ -11,8 +11,8 @@ export function Contact(): JSX.Element {
         <ContactButtons justify="center" />
       </div>
       <div className={styles.foot}>
-        <p className={styles.footText}>A clean codebase, so your AI writes clean code.</p>
-        <p className={styles.footText}>If it isn&apos;t measurably better, you don&apos;t pay.</p>
+        <p className={styles.footText}>AI needs good code to write good code.</p>
+        <p className={styles.footText}>Nothing up front: you pay only if the audit&apos;s numbers improve.</p>
       </div>
     </section>
   );

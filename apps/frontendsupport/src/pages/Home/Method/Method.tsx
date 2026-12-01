@@ -37,22 +37,21 @@ export function Steps(): JSX.Element {
         <em className={cs(it, styles.stepIndex)}>1/3</em>
         <h4 className={styles.stepTitle}>Audit</h4>
         <p className={styles.stepText}>
-          A written report with numbers: bloat, duplication, speed, and what your tests really check.
+          A baseline in numbers: duplication, bundle size, speed and what your tests really catch. Everything after is
+          measured against it.
         </p>
       </div>
       <div className={styles.step}>
         <em className={cs(it, styles.stepIndex)}>2/3</em>
         <h4 className={styles.stepTitle}>Clean up</h4>
-        <p className={styles.stepText}>
-          Dead code out. Duplicates merged into one. Hollow tests replaced with real ones.
-        </p>
+        <p className={styles.stepText}>Bad patterns out, so your AI only has good ones to amplify.</p>
       </div>
       <div className={styles.step}>
         <em className={cs(it, styles.stepIndex)}>3/3</em>
         <h4 className={cs(styles.stepTitle, styles.keyTitle)}>Guardrails</h4>
         <p className={styles.stepText}>
-          <strong className={styles.promise}>The part that matters.</strong> Rules and checks left in your repo that
-          block the slop, whoever or whatever writes it.
+          <strong className={styles.promise}>The part that matters.</strong> Checks left in your repo that block the
+          first bad pattern, before the agent amplifies it.
         </p>
       </div>
     </section>

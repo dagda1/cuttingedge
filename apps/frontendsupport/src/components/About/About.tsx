@@ -28,8 +28,8 @@ export function About(): JSX.Element {
             </Heading>
 
             <Text component="p">
-              I clean up AI-written React codebases. I measure the codebase, remove what should not be there, and prove
-              the result with the same numbers.
+              I clean up AI-written codebases. I measure the codebase, remove what should not be there, and prove the
+              result with the same numbers.
             </Text>
             <Text component="p">
               I’m an open-source fanatic with countless&nbsp;

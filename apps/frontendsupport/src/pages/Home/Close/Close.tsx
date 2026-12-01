@@ -18,7 +18,7 @@ export function Close(): JSX.Element {
       </h2>
       <div className={styles.foot}>
         <p className={styles.footText}>
-          Audit, clean-up, guardrails. If it isn&apos;t measurably better, you don&apos;t pay.
+          Audit, clean-up, guardrails. Nothing up front: you pay only if the audit&apos;s numbers improve.
         </p>
       </div>
     </section>

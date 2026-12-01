@@ -2,7 +2,7 @@ import { vars } from '@cutting/component-library';
 import { style } from '@vanilla-extract/css';
 
 import { gutter } from '~/design/layout';
-import { reducedMotion } from '~/design/media';
+import { mobile, reducedMotion } from '~/design/media';
 import { ease } from '~/design/motion.css';
 
 export const statement = style({
@@ -63,4 +63,22 @@ export const footnote = style({
   fontFamily: vars.fontFamily.text,
   fontSize: '.35em',
   verticalAlign: '.9em',
+});
+
+export const sub = style({
+  marginTop: '3.2vw',
+  paddingLeft: '14vw',
+  fontSize: 'clamp(20px, 2.6vw, 40px)',
+  lineHeight: 1.2,
+  letterSpacing: '-0.02em',
+  textTransform: 'none',
+  fontWeight: 400,
+  color: vars.foregroundColor.muted,
+  '@media': {
+    [mobile]: {
+      marginTop: '6vw',
+      paddingLeft: 0,
+      fontSize: '5vw',
+    },
+  },
 });
