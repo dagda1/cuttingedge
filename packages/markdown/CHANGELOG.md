@@ -1,5 +1,11 @@
 # @cutting/markdown
 
+## 0.16.2
+
+### Patch Changes
+
+- af9e59e: update oxc dependencies
+
 ## 0.16.1
 
 ### Patch Changes
