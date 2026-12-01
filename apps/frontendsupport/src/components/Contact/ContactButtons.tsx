@@ -1,7 +1,8 @@
 import { Box, vars } from '@cutting/component-library';
-import { ContactButtons as ContactForm } from '@cutting/react-hook-form-components';
-import { Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import Skeleton from 'react-loading-skeleton';
+
+const ContactForm = lazy(() => import('./ContactForm'));
 
 interface ContactButtonsProps {
   justify?: 'flexStart' | 'center' | 'flexEnd';
@@ -23,7 +24,7 @@ export function ContactButtons({ justify: justify = 'flexStart' }: ContactButton
       }
     >
       <Box>
-        <ContactForm callType="chat" justify={justify} />
+        <ContactForm justify={justify} />
       </Box>
     </Suspense>
   );

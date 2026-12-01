@@ -45,11 +45,6 @@ globalStyle(`${actions} > div > div`, {
   gap: '3vw',
 });
 
-globalStyle(`${button} ~ button`, {
-  fontSize: vars.textSize.large.tablet.fontSize,
-  letterSpacing: 0,
-});
-
 globalStyle(button, {
   width: 'auto',
   padding: '0 0 .1em',
