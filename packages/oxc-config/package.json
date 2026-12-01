@@ -32,7 +32,7 @@
   "dependencies": {
     "eslint-plugin-simple-import-sort": "14.0.0",
     "eslint-plugin-sonarjs": "4.2.3",
-    "eslint-plugin-storybook": "10.6.9",
+    "eslint-plugin-storybook": "11.0.0",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0"
   },
