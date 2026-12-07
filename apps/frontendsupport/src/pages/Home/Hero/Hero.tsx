@@ -25,7 +25,10 @@ export function Hero(): JSX.Element {
           <span className={styles.arrow}>↓</span>
         </span>
       </h1>
-      <p className={styles.aside}>* I clean up your codebase and leave guardrails so it can&apos;t slip back.</p>
+      <p className={styles.aside}>
+        * I clean up AI-written codebases and leave guardrails so they can&apos;t slip back. Nothing up front: you pay
+        only if the numbers improve.
+      </p>
     </section>
   );
 }
