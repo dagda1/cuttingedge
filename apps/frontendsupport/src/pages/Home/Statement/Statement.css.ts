@@ -82,3 +82,29 @@ export const sub = style({
     },
   },
 });
+
+export const offer = style({
+  paddingTop: '9vw',
+  paddingBottom: '9vw',
+});
+
+export const book = style({
+  display: 'inline-block',
+  marginTop: '3.2vw',
+  marginLeft: '14vw',
+  fontSize: 'clamp(20px, 2.6vw, 40px)',
+  lineHeight: 1.2,
+  letterSpacing: '-0.02em',
+  textTransform: 'none',
+  fontWeight: 400,
+  color: 'inherit',
+  textDecoration: 'underline',
+  textUnderlineOffset: '.2em',
+  '@media': {
+    [mobile]: {
+      marginTop: '6vw',
+      marginLeft: 0,
+      fontSize: '5vw',
+    },
+  },
+});

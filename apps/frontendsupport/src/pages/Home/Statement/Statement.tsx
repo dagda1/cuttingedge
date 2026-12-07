@@ -1,5 +1,6 @@
 import cs from 'classnames';
 import type { ReactNode } from 'react';
+import { Link } from 'react-router';
 
 import { it } from '~/design/text.css';
 import { useInView } from '~/design/useInView';
@@ -79,6 +80,31 @@ export function GuardStatement(): JSX.Element {
       <Row>
         <span className={cs(styles.slide, styles.key)}>slip back.</span>
       </Row>
+    </section>
+  );
+}
+
+export function GuaranteeStatement(): JSX.Element {
+  return (
+    <section className={cs(styles.statement, styles.offer)}>
+      <Row>
+        <span className={cs(it, styles.slide)}>Nothing</span>
+      </Row>
+      <Row>
+        <span className={styles.slide}>up front.</span>
+      </Row>
+      <Row>
+        <span className={cs(it, styles.slide)}>Pay only if</span>
+      </Row>
+      <Row>
+        <span className={styles.slide}>the numbers</span>
+      </Row>
+      <Row>
+        <span className={cs(styles.slide, styles.key)}>improve.</span>
+      </Row>
+      <Link className={styles.book} to="/contact">
+        Book a free call ↗
+      </Link>
     </section>
   );
 }

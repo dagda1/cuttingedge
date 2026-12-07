@@ -10,7 +10,7 @@ import { Hero } from './Hero/Hero';
 import * as styles from './Home.css';
 import { Marquee, Steps } from './Method/Method';
 import { Problems } from './Problems/Problems';
-import { GoalStatement, GuardStatement, WorseStatement } from './Statement/Statement';
+import { GoalStatement, GuaranteeStatement, GuardStatement, WorseStatement } from './Statement/Statement';
 import { useViewportHeight } from './viewport';
 
 export function Home(): JSX.Element {
@@ -21,6 +21,7 @@ export function Home(): JSX.Element {
   return (
     <div ref={home} className={styles.home}>
       <Hero />
+      <GuaranteeStatement />
       <Bomb />
       <div className={styles.dark}>
         <WorseStatement />

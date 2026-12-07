@@ -26,8 +26,7 @@ export function Hero(): JSX.Element {
         </span>
       </h1>
       <p className={styles.aside}>
-        * I clean up AI-written codebases and leave guardrails so they can&apos;t slip back. Nothing up front: you pay
-        only if the numbers improve.
+        * I clean up AI-written codebases and leave guardrails so they can&apos;t slip back.
       </p>
     </section>
   );
