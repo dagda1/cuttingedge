@@ -16,6 +16,15 @@ export interface CaseStudy {
 
 const cases: readonly CaseStudy[] = [
   {
+    title: 'The lost sale',
+    text: "Customers don't wait. A slow page sends them somewhere else.",
+    file: 'Search.tsx',
+    status: '✓ passed',
+    source:
+      'const [results, setResults] = useState([]);\n\nuseEffect(() => {\n  setResults(products.filter(matches(query)));\n}, [products, query]);\n',
+    note: '// two renders for every keystroke',
+  },
+  {
     title: 'The AI bill',
     text: 'An agent reads before it writes, and you pay for every token it reads. In a bloated codebase that means five copies of the same helper, dead components and abandoned abstractions, on every single task.',
     file: 'agent session',
@@ -34,15 +43,6 @@ const cases: readonly CaseStudy[] = [
     note: '// 58 minutes, billed on every push',
   },
   {
-    title: 'The lost sale',
-    text: "It flies on the developer's laptop. On a customer's phone it is megabytes of JavaScript, request waterfalls and components that re-render on every keystroke.",
-    file: 'Search.tsx',
-    status: '✓ passed',
-    source:
-      'const [results, setResults] = useState([]);\n\nuseEffect(() => {\n  setResults(products.filter(matches(query)));\n}, [products, query]);\n',
-    note: '// two renders for every keystroke',
-  },
-  {
     title: 'The wage bill',
     text: 'Every prompt starts from scratch, so every prompt writes its own date formatter, its own fetch wrapper, its own button. Nothing gets deleted, because nothing looks wrong. Fix a bug in one copy and four still have it.',
     file: 'src/',
@@ -50,19 +50,6 @@ const cases: readonly CaseStudy[] = [
     source: 'utils/debounce.ts\nlib/debounce.ts\nhooks/debounce.ts\nshared/debounce.ts\nfeatures/cart/debounce.ts\n',
     note: '// the same helper, five times',
   },
-];
-
-const bills = [
-  {
-    name: 'The AI bill.',
-    text: 'The more code there is, the more your AI reads on every task. You pay for every line.',
-  },
-  {
-    name: 'The testing bill.',
-    text: 'Thousands of tests that catch nothing still run on every change. Your CI provider charges by the minute.',
-  },
-  { name: 'The lost sale.', text: 'Slow pages. Customers leave before it loads.' },
-  { name: 'The wage bill.', text: 'Every fix made in five places. Every feature slower than the last.' },
 ];
 
 interface CaseProps {
@@ -101,13 +88,6 @@ export function Cases(): JSX.Element {
       <section className={styles.intro}>
         <p className={styles.lead}>AI gets it working. Then you pay to keep it working.</p>
         <p className={styles.leadSub}>It takes every shortcut to look finished. Each shortcut becomes a bill.</p>
-        <ul className={styles.bills}>
-          {bills.map((bill) => (
-            <li key={bill.name} className={styles.bill}>
-              <strong className={styles.billName}>{bill.name}</strong> {bill.text}
-            </li>
-          ))}
-        </ul>
       </section>
       {cases.map((study, index) => (
         <Case key={study.title} study={study} position={`${index + 1}/${cases.length}`} />

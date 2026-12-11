@@ -9,7 +9,6 @@ import { Close } from './Close/Close';
 import { Hero } from './Hero/Hero';
 import * as styles from './Home.css';
 import { Marquee, Steps } from './Method/Method';
-import { Problems } from './Problems/Problems';
 import { GoalStatement, GuaranteeStatement, GuardStatement, WorseStatement } from './Statement/Statement';
 import { useViewportHeight } from './viewport';
 
@@ -24,7 +23,6 @@ export function Home(): JSX.Element {
       <Bomb />
       <div className={styles.dark}>
         <WorseStatement />
-        <Problems />
         <h2 className={styles.heading}>
           <span className={`${it} ${styles.headingLine}`}>What&apos;s</span>
           <span className={styles.headingLine}>underneath</span>
