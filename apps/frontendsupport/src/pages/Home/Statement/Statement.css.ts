@@ -108,3 +108,32 @@ export const book = style({
     },
   },
 });
+
+export const measures = style({
+  listStyle: 'none',
+  margin: '3vw 0 4vw',
+  padding: '0 0 0 8vw',
+  maxWidth: '60vw',
+  fontSize: vars.fluidSize.small,
+  lineHeight: 1.22,
+  letterSpacing: '-0.02em',
+  textTransform: 'none',
+  fontWeight: 400,
+  '@media': {
+    [mobile]: {
+      margin: '6vw 0 8vw',
+      paddingLeft: 0,
+      maxWidth: 'none',
+    },
+  },
+});
+
+export const measure = style({
+  padding: '.28em 0',
+  borderBottom: `1px solid ${vars.borderColor.inverse}`,
+  '::before': {
+    content: '"*"',
+    display: 'inline-block',
+    width: '1.1em',
+  },
+});

@@ -37,8 +37,8 @@ export function Steps(): JSX.Element {
         <em className={cs(it, styles.stepIndex)}>1/3</em>
         <h4 className={styles.stepTitle}>Audit</h4>
         <p className={styles.stepText}>
-          A baseline in numbers: duplication, bundle size, speed and what your tests really catch. Everything after is
-          measured against it.
+          A baseline in numbers: duplication, bundle size, speed, CI minutes and what your AI agent spends per task.
+          Everything after is measured against it.
         </p>
       </div>
       <div className={styles.step}>

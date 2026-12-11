@@ -84,23 +84,29 @@ export function GuardStatement(): JSX.Element {
   );
 }
 
+const measures = ['AI spend', 'CI minutes', 'Page speed', 'Duplicated code'];
+
 export function GuaranteeStatement(): JSX.Element {
   return (
     <section className={cs(styles.statement, styles.offer)}>
       <Row>
-        <span className={cs(it, styles.slide)}>Nothing</span>
+        <span className={cs(it, styles.slide)}>I measure</span>
+      </Row>
+      <ul className={styles.measures}>
+        {measures.map((measure) => (
+          <li key={measure} className={styles.measure}>
+            {measure}
+          </li>
+        ))}
+      </ul>
+      <Row>
+        <span className={cs(it, styles.slide)}>Nothing up front.</span>
       </Row>
       <Row>
-        <span className={styles.slide}>up front.</span>
+        <span className={styles.slide}>Pay only if</span>
       </Row>
       <Row>
-        <span className={cs(it, styles.slide)}>Pay only if</span>
-      </Row>
-      <Row>
-        <span className={styles.slide}>the numbers</span>
-      </Row>
-      <Row>
-        <span className={cs(styles.slide, styles.key)}>improve.</span>
+        <span className={cs(styles.slide, styles.key)}>they improve.</span>
       </Row>
       <Link className={styles.book} to="/contact">
         Book a free call ↗

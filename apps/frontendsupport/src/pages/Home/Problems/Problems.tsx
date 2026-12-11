@@ -5,12 +5,12 @@ import { useInView } from '~/design/useInView';
 import * as styles from './Problems.css';
 
 const problems = [
-  'Bloated codebases',
-  'Duplication everywhere',
-  'Slow pages',
-  'Tests that test nothing',
-  'Long CI runs',
-  'More code, more problems',
+  'Every feature takes longer than the last',
+  'The same bug, fixed five times',
+  'Customers waiting on a slow page',
+  'An hour waiting for CI',
+  'A CI bill that climbs every month',
+  'A rising AI bill',
 ];
 
 export function Problems(): JSX.Element {

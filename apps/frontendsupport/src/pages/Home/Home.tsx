@@ -21,7 +21,6 @@ export function Home(): JSX.Element {
   return (
     <div ref={home} className={styles.home}>
       <Hero />
-      <GuaranteeStatement />
       <Bomb />
       <div className={styles.dark}>
         <WorseStatement />
@@ -34,6 +33,7 @@ export function Home(): JSX.Element {
         <GoalStatement />
         <Marquee />
         <Steps />
+        <GuaranteeStatement />
         <GuardStatement />
         <Blocked />
       </div>

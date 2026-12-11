@@ -127,3 +127,51 @@ export const source = style({
 export const note = style({
   color: vars.foregroundColor.promote,
 });
+
+export const intro = style({
+  padding: `1vw ${gutter} 6vw`,
+});
+
+export const lead = style([
+  textSize('large'),
+  {
+    fontWeight: 400,
+    lineHeight: 1.25,
+    letterSpacing: '-0.02em',
+    maxWidth: '26em',
+  },
+]);
+
+export const leadSub = style([
+  textSize('standard'),
+  {
+    marginTop: '.8em',
+    lineHeight: 1.45,
+    fontWeight: 400,
+    color: vars.foregroundColor.muted,
+    maxWidth: '30em',
+  },
+]);
+
+export const bills = style([
+  textSize('standard'),
+  {
+    listStyle: 'none',
+    margin: '2.4em 0 0',
+    padding: 0,
+    lineHeight: 1.45,
+    fontWeight: 400,
+    maxWidth: '34em',
+  },
+]);
+
+export const bill = style({
+  padding: '.7em 0',
+  borderTop: `1px solid ${vars.borderColor.inverse}`,
+  color: vars.foregroundColor.muted,
+});
+
+export const billName = style({
+  color: vars.foregroundColor.inverse,
+  fontWeight: 500,
+});
