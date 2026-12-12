@@ -58,11 +58,21 @@ export const billValue = style({
   position: 'absolute',
   right: '.42em',
   bottom: '.2em',
-  fontSize: '.22em',
+  fontSize: '.18em',
   fontWeight: 500,
   color: vars.foregroundColor.promote,
   letterSpacing: '-0.04em',
   fontVariantNumeric: 'tabular-nums',
+});
+
+export const tileHead = style({
+  display: 'block',
+  fontWeight: 500,
+  color: vars.foregroundColor.promote,
+});
+
+export const prompt = style({
+  display: 'block',
 });
 
 export const countTile = style({

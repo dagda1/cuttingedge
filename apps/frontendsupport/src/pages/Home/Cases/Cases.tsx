@@ -34,13 +34,13 @@ const cases: readonly CaseStudy[] = [
     note: '// 47 files read to change one',
   },
   {
-    title: 'The testing bill',
-    text: 'Every push runs thousands of tests that check nothing, on a codebase twice the size it needs to be. The pipeline gets slower, the invoice gets bigger, and all of it pays to keep the mess alive.',
-    file: 'ci.yml',
-    status: '✓ passed · 58 min',
+    title: 'The prompting bill',
+    text: "A feature should start as a spec, with failing tests written up front. Without one, it's built by constant prompting that never ends: a guess, a correction, another correction. Every prompt re-reads the code and racks up the bill, and no two developers get the same result.",
+    file: 'chat',
+    status: '✓ passed',
     source:
-      'install         4m 12s\nlint            6m 40s\ntypecheck       9m 05s\ntest           31m 18s\nbuild           7m 02s\n',
-    note: '// 58 minutes, billed on every push',
+      '> add order search\n> no, search by customer too\n> not like that, use the existing table\n> you broke the filters\n> now fix the tests\n> ...\n',
+    note: '// prompt 23, same feature',
   },
   {
     title: 'The wage bill',
@@ -49,6 +49,15 @@ const cases: readonly CaseStudy[] = [
     status: '✓ passed',
     source: 'utils/debounce.ts\nlib/debounce.ts\nhooks/debounce.ts\nshared/debounce.ts\nfeatures/cart/debounce.ts\n',
     note: '// the same helper, five times',
+  },
+  {
+    title: 'The testing bill',
+    text: 'Every push runs thousands of tests that check nothing, on a codebase twice the size it needs to be. The pipeline gets slower, the invoice gets bigger, and all of it pays to keep the mess alive.',
+    file: 'ci.yml',
+    status: '✓ passed · 58 min',
+    source:
+      'install         4m 12s\nlint            6m 40s\ntypecheck       9m 05s\ntest           31m 18s\nbuild           7m 02s\n',
+    note: '// 58 minutes, billed on every push',
   },
 ];
 
@@ -86,8 +95,8 @@ export function Cases(): JSX.Element {
   return (
     <>
       <section className={styles.intro}>
-        <p className={styles.lead}>AI gets it working. Then you pay to keep it working.</p>
-        <p className={styles.leadSub}>It takes every shortcut to look finished. Each shortcut becomes a bill.</p>
+        <p className={styles.lead}>The LLM&apos;s goal is plausible, not correct.</p>
+        <p className={styles.leadSub}>You pay for the difference.</p>
       </section>
       {cases.map((study, index) => (
         <Case key={study.title} study={study} position={`${index + 1}/${cases.length}`} />

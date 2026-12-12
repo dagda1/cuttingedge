@@ -37,12 +37,12 @@ globalStyle(`${prose} > p:first-child`, {
 });
 
 globalStyle(`${prose} h2`, {
-  fontFamily: vars.fontFamily.serif,
-  fontStyle: 'italic',
-  fontWeight: 400,
+  fontFamily: vars.fontFamily.text,
+  fontStyle: 'normal',
+  fontWeight: 300,
   fontSize: vars.fluidSize.large,
   lineHeight: 1,
-  letterSpacing: '-0.02em',
+  letterSpacing: '-0.035em',
   margin: '1.3em 0 .5em',
   gridColumn: '1 / -1',
   paddingTop: '.5em',

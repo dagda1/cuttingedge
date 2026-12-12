@@ -12,7 +12,18 @@ const checks = ['lint passed', 'typecheck passed', '4,312 tests passed', 'build 
 
 const rollingChecks = [...checks, ...checks, ...checks, ...checks].map((check, index) => ({ check, id: index }));
 
-const bill = { start: 3100, limit: 9999, step: 1, interval: 90, still: 4800 };
+const prompts = [
+  '> add order search',
+  '> no, by customer too',
+  '> use the existing table',
+  '> you broke the filters',
+  '> fix the tests',
+  '> still failing',
+  '> not like that',
+  '> try again',
+];
+
+const prompting = { shown: 3, interval: 900, startBill: 1850, costPerPrompt: 2, limit: 4000 };
 
 const countUp = { delay: 700, duration: 2600 };
 
@@ -39,17 +50,28 @@ export function TicksTile(): JSX.Element {
 
 export function BillTile(): JSX.Element {
   const still = usePrefersReducedMotion();
-  const [spent, setSpent] = useState(bill.start);
+  const [sent, setSent] = useState(prompting.shown);
 
   useInterval(
-    () => setSpent((current) => (current >= bill.limit ? bill.start : current + bill.step)),
-    still ? null : bill.interval,
+    () => setSent((current) => (current >= prompting.limit ? prompting.shown : current + 1)),
+    still ? null : prompting.interval,
   );
+
+  const latest = Array.from({ length: prompting.shown }, (_, offset) => sent - prompting.shown + offset);
 
   return (
     <span className={styles.tile} aria-hidden="true">
-      <small className={styles.tileText}>AI bill this month</small>
-      <strong className={styles.billValue}>£{formatNumber(still ? bill.still : spent)}</strong>
+      <small className={styles.tileText}>
+        <b className={styles.tileHead}>prompting is costing you $$$</b>
+        {latest.map((index) => (
+          <span key={index} className={styles.prompt}>
+            {prompts[index % prompts.length]}
+          </span>
+        ))}
+      </small>
+      <strong className={styles.billValue}>
+        ${formatNumber(prompting.startBill + sent * prompting.costPerPrompt)}
+      </strong>
     </span>
   );
 }
@@ -69,7 +91,7 @@ export function CountTile(): JSX.Element {
   return (
     <span className={cs(styles.tile, styles.countTile)} aria-hidden="true">
       <small className={cs(styles.tileText, styles.countLabel)}>✓ {formatNumber(tests)} tests passed</small>
-      <em className={styles.countBill}>CI bill £{formatNumber(tests * ci.costPerTest)}</em>
+      <em className={styles.countBill}>CI bill ${formatNumber(tests * ci.costPerTest)}</em>
     </span>
   );
 }

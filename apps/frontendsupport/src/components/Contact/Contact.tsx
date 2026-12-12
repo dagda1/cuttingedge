@@ -11,8 +11,8 @@ export function Contact(): JSX.Element {
         <ContactButtons justify="center" />
       </div>
       <div className={styles.foot}>
-        <p className={styles.footText}>AI needs good code to write good code.</p>
-        <p className={styles.footText}>Nothing up front: you pay only if the audit&apos;s numbers improve.</p>
+        <p className={styles.footText}>AI slop is costing you $$$</p>
+        <p className={styles.footText}>If your bills don&apos;t come down, you don&apos;t pay.</p>
       </div>
     </section>
   );

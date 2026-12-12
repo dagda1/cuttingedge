@@ -5,7 +5,10 @@ import { gutter } from './layout';
 import { mobile, reducedMotion } from './media';
 
 export const page = style({
+  display: 'flex',
+  flexDirection: 'column',
   minWidth: 0,
+  minHeight: '100svh',
   background: vars.backgroundColor.body,
   color: vars.foregroundColor.neutral,
   fontFamily: vars.fontFamily.text,
@@ -54,4 +57,11 @@ export const content = style({
   '@media': {
     [mobile]: { paddingTop: '30vw' },
   },
+});
+
+export const fill = style({
+  flex: 1,
+  display: 'flex',
+  flexDirection: 'column',
+  padding: `96px ${gutter} 2svh`,
 });

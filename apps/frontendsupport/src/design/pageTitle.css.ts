@@ -17,10 +17,14 @@ export const titleLine = style({
 });
 
 export const centered = style({
-  minHeight: 'calc(100svh - 18vw)',
+  flex: 1,
   display: 'flex',
   flexDirection: 'column',
   justifyContent: 'center',
+});
+
+globalStyle(`${centered} ${title}`, {
+  fontSize: `min(${vars.displaySize.xxxlarge}, 22svh)`,
 });
 
 export const body = style({
@@ -104,4 +108,8 @@ export const textLink = style({
 
 export const footText = style({
   maxWidth: '24em',
+});
+
+globalStyle(`${centered} ${actions}, ${centered} ${foot}`, {
+  marginTop: 'min(6vw, 5svh)',
 });

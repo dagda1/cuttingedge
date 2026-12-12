@@ -60,7 +60,7 @@ export function GoalStatement(): JSX.Element {
       <Row>
         <span className={styles.slide}>amplifies it.</span>
       </Row>
-      <p className={styles.sub}>* AI needs good code to write good code.</p>
+      <p className={styles.sub}>* AI slop is costing you $$$</p>
     </section>
   );
 }
