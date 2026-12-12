@@ -125,9 +125,10 @@ export const tallyValue = style({
 
 export const tallyChecks = style({
   fontFamily: vars.fontFamily.mono,
-  fontSize: vars.fluidSize.code,
-  lineHeight: 1.7,
-  color: vars.foregroundColor.pass,
+  fontSize: `calc(${vars.fluidSize.code} * 1.35)`,
+  fontWeight: 500,
+  lineHeight: 1.5,
+  color: vars.foregroundColor.promote,
 });
 
 export const bombWrap = style({

@@ -84,7 +84,12 @@ export function GuardStatement(): JSX.Element {
   );
 }
 
-const measures = ['AI spend', 'CI minutes', 'Page speed', 'Duplicated code'];
+const measures = [
+  'Your AI bill',
+  'Your CI bill',
+  'How long your pages take to load',
+  "How much code you're paying for and don't need",
+];
 
 export function GuaranteeStatement(): JSX.Element {
   return (

@@ -99,8 +99,9 @@ export function Bomb(): JSX.Element {
             {formatNumber(startLines)}
           </strong>
           <p className={styles.tallyChecks}>
-            ✓ <span ref={tests}>{startTests}</span> tests, all green
-            <br />✓ <span ref={coverage}>71</span>% test coverage
+            AI bill £<span ref={tests}>{startTests}</span>
+            <br />
+            CI bill up <span ref={coverage}>71</span>%
           </p>
         </div>
         <div className={explosion.ring} ref={ring} />
@@ -114,7 +115,7 @@ export function Bomb(): JSX.Element {
         </div>
         <div className={explosion.boomText}>
           <b className={explosion.boomWord}>Boom.</b>
-          <span className={explosion.boomLine}>97% test coverage. Nobody looked underneath.</span>
+          <span className={explosion.boomLine}>Every check passed. Nobody looked at the bill.</span>
         </div>
         <div className={explosion.flash} ref={flash} />
         <div ref={bits} aria-hidden="true" />

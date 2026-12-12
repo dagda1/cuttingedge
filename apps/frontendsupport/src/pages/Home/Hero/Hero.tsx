@@ -1,7 +1,7 @@
 import { it } from '~/design/text.css';
 
 import * as styles from './Hero.css';
-import { CountTile, DuplicatesTile, SlowTile, TicksTile } from './Tiles';
+import { BillTile, CountTile, SlowTile, TicksTile } from './Tiles';
 
 export function Hero(): JSX.Element {
   return (
@@ -13,7 +13,7 @@ export function Hero(): JSX.Element {
         </span>
         <span className={styles.line}>
           <span className={it}>works.</span>
-          <DuplicatesTile />
+          <BillTile />
         </span>
         <span className={styles.line}>
           <CountTile />

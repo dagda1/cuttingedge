@@ -12,18 +12,15 @@ const checks = ['lint passed', 'typecheck passed', '4,312 tests passed', 'build 
 
 const rollingChecks = [...checks, ...checks, ...checks, ...checks].map((check, index) => ({ check, id: index }));
 
-const paths = [
-  'src/utils/debounce.ts',
-  'src/lib/debounce.ts',
-  'src/hooks/debounce.ts',
-  'src/features/cart/debounce.ts',
-];
-
-const cycleLength = 6;
-
-const firstShown = 2;
+const bill = { start: 3100, limit: 9999, step: 1, interval: 90, still: 4800 };
 
 const countUp = { delay: 700, duration: 2600 };
+
+const visitors = { start: 1284, floor: 112, step: 3, interval: 400 };
+
+const load = { startTenths: 50, limitTenths: 199, interval: 1200 };
+
+const ci = { tests: 4312, limit: 9999, step: 1, interval: 250, costPerTest: 0.3 };
 
 export function TicksTile(): JSX.Element {
   return (
@@ -40,44 +37,66 @@ export function TicksTile(): JSX.Element {
   );
 }
 
-export function DuplicatesTile(): JSX.Element {
+export function BillTile(): JSX.Element {
   const still = usePrefersReducedMotion();
-  const [step, setStep] = useState(0);
+  const [spent, setSpent] = useState(bill.start);
 
-  useInterval(() => setStep((current) => (current + 1) % cycleLength), still ? null : 800);
-
-  const shown = still ? paths.length : Math.min(step + firstShown, paths.length);
+  useInterval(
+    () => setSpent((current) => (current >= bill.limit ? bill.start : current + bill.step)),
+    still ? null : bill.interval,
+  );
 
   return (
     <span className={styles.tile} aria-hidden="true">
-      <small className={styles.tileText}>
-        <b className={styles.copyHead}>duplicated ×{shown}</b>
-        {paths.slice(0, shown).map((path) => (
-          <span key={path} className={styles.copy}>
-            {path}
-          </span>
-        ))}
-      </small>
+      <small className={styles.tileText}>AI bill this month</small>
+      <strong className={styles.billValue}>£{formatNumber(still ? bill.still : spent)}</strong>
     </span>
   );
 }
 
 export function CountTile(): JSX.Element {
-  const count = useCountUp(4312, countUp);
+  const still = usePrefersReducedMotion();
+  const counted = useCountUp(ci.tests, countUp);
+  const [added, setAdded] = useState(0);
+
+  useInterval(
+    () => setAdded((current) => (ci.tests + current >= ci.limit ? 0 : current + ci.step)),
+    still ? null : ci.interval,
+  );
+
+  const tests = counted + added;
 
   return (
     <span className={cs(styles.tile, styles.countTile)} aria-hidden="true">
-      <small className={cs(styles.tileText, styles.countLabel)}>✓ {formatNumber(count)} tests passed</small>
-      <em className={styles.countStrip}>zero actually test anything</em>
+      <small className={cs(styles.tileText, styles.countLabel)}>✓ {formatNumber(tests)} tests passed</small>
+      <em className={styles.countBill}>CI bill £{formatNumber(tests * ci.costPerTest)}</em>
     </span>
   );
 }
 
 export function SlowTile(): JSX.Element {
+  const still = usePrefersReducedMotion();
+  const [users, setUsers] = useState(visitors.start);
+
+  useInterval(
+    () => setUsers((current) => Math.max(visitors.floor, current - visitors.step)),
+    still || users <= visitors.floor ? null : visitors.interval,
+  );
+
+  const [tenths, setTenths] = useState(load.startTenths);
+
+  useInterval(
+    () => setTenths((current) => Math.min(load.limitTenths, current + 1)),
+    still || tenths >= load.limitTenths ? null : load.interval,
+  );
+
   return (
     <span className={styles.tile} aria-hidden="true">
-      <small className={styles.tileText}>page loading…</small>
-      <strong className={styles.slowValue}>8.4s</strong>
+      <small className={styles.tileText}>
+        page loading…
+        <em className={styles.gone}>active users ▼ {formatNumber(users)}</em>
+      </small>
+      <strong className={styles.slowValue}>{(tenths / 10).toFixed(1)}s</strong>
       <span className={styles.slowBar} />
     </span>
   );

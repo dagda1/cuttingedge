@@ -54,16 +54,15 @@ export const tick = style({
   fontStyle: 'normal',
 });
 
-export const copy = style({
-  display: 'block',
-});
-
-export const copyHead = style({
-  display: 'block',
-  color: vars.foregroundColor.promote,
+export const billValue = style({
+  position: 'absolute',
+  right: '.42em',
+  bottom: '.2em',
+  fontSize: '.22em',
   fontWeight: 500,
-  textTransform: 'uppercase',
-  letterSpacing: '.06em',
+  color: vars.foregroundColor.promote,
+  letterSpacing: '-0.04em',
+  fontVariantNumeric: 'tabular-nums',
 });
 
 export const countTile = style({
@@ -71,15 +70,11 @@ export const countTile = style({
   flexDirection: 'column',
   alignItems: 'center',
   justifyContent: 'center',
-  paddingBottom: '.16em',
-  '@media': {
-    [mobile]: { paddingBottom: '.39em' },
-  },
 });
 
 export const countLabel = style({
   position: 'static',
-  padding: '0 0 .2em',
+  padding: 0,
   textAlign: 'center',
   color: vars.foregroundColor.positive,
   '@media': {
@@ -87,29 +82,24 @@ export const countLabel = style({
   },
 });
 
-export const countStrip = style({
-  position: 'absolute',
-  left: 0,
-  right: 0,
-  bottom: 0,
+export const countBill = style({
   fontSize: '.068em',
   fontStyle: 'normal',
   fontWeight: 500,
-  lineHeight: 1,
-  padding: '.65em 0 .7em',
+  lineHeight: 1.75,
   textAlign: 'center',
-  textTransform: 'uppercase',
-  letterSpacing: '.06em',
-  background: vars.foregroundColor.promote,
-  color: vars.backgroundColor.inverse,
+  whiteSpace: 'pre',
+  color: vars.foregroundColor.promote,
   '@media': {
-    [mobile]: {
-      fontSize: '.11em',
-      lineHeight: 1.2,
-      padding: '.55em 1em .6em',
-      textWrap: 'balance',
-    },
+    [mobile]: { fontSize: '.095em' },
   },
+});
+
+export const gone = style({
+  display: 'block',
+  fontStyle: 'normal',
+  fontWeight: 500,
+  color: vars.foregroundColor.promote,
 });
 
 export const slowValue = style({

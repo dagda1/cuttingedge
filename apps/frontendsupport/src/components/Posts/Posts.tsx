@@ -19,10 +19,10 @@ export function Posts({ posts }: PostsProps): JSX.Element {
     <>
       <h1 className={styles.head}>
         <span className={styles.headLine}>
-          <span className={cs(it, styles.headText)}>Leading from</span>
+          <span className={cs(it, styles.headText)}>What AI code</span>
         </span>
         <span className={styles.headLine}>
-          <span className={styles.headText}>the front(end)</span>
+          <span className={styles.headText}>really costs</span>
         </span>
       </h1>
       {posts.length > 0 && (
