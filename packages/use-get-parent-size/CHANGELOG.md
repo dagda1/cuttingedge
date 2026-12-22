@@ -1,5 +1,11 @@
 # @cutting/use-get-parent-size
 
+## 2.18.0
+
+### Minor Changes
+
+- 0a7b337: bump typescript to 7.1.2
+
 ## 2.17.1
 
 ### Patch Changes

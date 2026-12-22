@@ -1,5 +1,11 @@
 # @cutting/cloudinary-blurhash
 
+## 0.15.0
+
+### Minor Changes
+
+- 0a7b337: bump typescript to 7.1.2
+
 ## 0.14.0
 
 ### Minor Changes

@@ -1,5 +1,11 @@
 # @cutting/devtools
 
+## 4.80.0
+
+### Minor Changes
+
+- 0a7b337: bump typescript to 7.1.2
+
 ## 4.79.1
 
 ### Patch Changes

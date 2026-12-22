@@ -1,5 +1,16 @@
 # @cutting/react-hook-form-components
 
+## 0.21.0
+
+### Minor Changes
+
+- 0a7b337: bump typescript to 7.1.2
+
+### Patch Changes
+
+- Updated dependencies [0a7b337]
+  - @cutting/component-library@5.59.0
+
 ## 0.20.2
 
 ### Patch Changes

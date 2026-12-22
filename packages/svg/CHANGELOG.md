@@ -1,5 +1,16 @@
 # @cutting/svg
 
+## 4.71.0
+
+### Minor Changes
+
+- 0a7b337: bump typescript to 7.1.2
+
+### Patch Changes
+
+- Updated dependencies [0a7b337]
+  - @cutting/use-get-parent-size@2.18.0
+
 ## 4.70.1
 
 ### Patch Changes

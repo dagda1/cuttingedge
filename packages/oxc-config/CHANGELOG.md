@@ -1,5 +1,11 @@
 # @cutting/eslint-config
 
+## 1.3.0
+
+### Minor Changes
+
+- 0a7b337: bump typescript to 7.1.2
+
 ## 1.2.2
 
 ### Patch Changes

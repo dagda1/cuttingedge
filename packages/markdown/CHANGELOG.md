@@ -1,5 +1,11 @@
 # @cutting/markdown
 
+## 0.17.0
+
+### Minor Changes
+
+- 0a7b337: bump typescript to 7.1.2
+
 ## 0.16.2
 
 ### Patch Changes
