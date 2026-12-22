@@ -1,5 +1,11 @@
 # performance-scout
 
+## 0.11.0
+
+### Minor Changes
+
+- 0a7b337: bump typescript to 7.1.2
+
 ## 0.10.0
 
 ### Minor Changes

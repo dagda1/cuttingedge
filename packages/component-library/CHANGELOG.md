@@ -1,5 +1,11 @@
 # @cutting/component-library
 
+## 5.59.0
+
+### Minor Changes
+
+- 0a7b337: bump typescript to 7.1.2
+
 ## 5.58.1
 
 ### Patch Changes
