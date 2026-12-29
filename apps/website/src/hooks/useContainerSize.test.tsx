@@ -24,7 +24,11 @@ function resizeTo(width: number, height: number): void {
 function Container(): JSX.Element {
   const { containerRef, width, height } = useContainerSize({ debounceDelay: 0 });
 
-  return <div ref={containerRef}>{`${width} by ${height}`}</div>;
+  return (
+    <div ref={containerRef} data-testid="container">
+      {`${width} by ${height}`}
+    </div>
+  );
 }
 
 describe('useContainerSize', () => {
@@ -35,7 +39,7 @@ describe('useContainerSize', () => {
   it('starts at zero width and height', () => {
     render(<Container />);
 
-    expect(screen.getByText('0 by 0')).toBeTruthy();
+    expect(screen.getByTestId('container').textContent).toBe('0 by 0');
   });
 
   it('returns the size the container is resized to', () => {
@@ -43,6 +47,6 @@ describe('useContainerSize', () => {
 
     act(() => resizeTo(200, 100));
 
-    expect(screen.getByText('200 by 100')).toBeTruthy();
+    expect(screen.getByTestId('container').textContent).toBe('200 by 100');
   });
 });

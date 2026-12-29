@@ -40,9 +40,9 @@ describe('FormControl', () => {
   });
 
   it('should wrap component with label', () => {
-    const { getByText } = wrap();
+    const { getByTestId } = wrap();
 
-    getByText('label');
+    expect(getByTestId('form-control-label').textContent).toBe('label');
   });
 
   it('should render an error state', () => {
@@ -52,15 +52,13 @@ describe('FormControl', () => {
   });
 
   it('should be able to tag an error label', () => {
-    const { getByTestId, getByText } = wrap({
+    const { getByTestId } = wrap({
       invalid: true,
       errorDataSelector: 'error-selector',
       errorMessage: 'Error',
     });
 
-    getByTestId('error-selector');
-
-    getByText('Error');
+    expect(getByTestId('error-selector').textContent).toBe('Error:Error');
   });
 
   it('should add aria tags for invalid', () => {
@@ -70,8 +68,8 @@ describe('FormControl', () => {
   });
 
   it('should add additional markup to FormControl', () => {
-    const { getByText } = wrap({ additionalLabel: <em>additional</em> });
+    const { getByTestId } = wrap({ additionalLabel: <em>additional</em> });
 
-    getByText('additional');
+    expect(getByTestId('form-control-label').querySelector('em')?.textContent).toBe('additional');
   });
 });

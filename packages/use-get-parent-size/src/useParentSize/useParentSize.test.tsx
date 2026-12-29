@@ -32,7 +32,7 @@ function attachedRef(): RefObject<HTMLDivElement | null> {
 function Child({ parentRef }: { parentRef: RefObject<HTMLDivElement | null> }): JSX.Element {
   const { width } = useParentSize(parentRef, { initialValues: { width: 0 } });
 
-  return <span>{width}</span>;
+  return <span data-testid="width">{width}</span>;
 }
 
 function Parent(): JSX.Element {
@@ -58,10 +58,14 @@ function Delayed({ ready }: { ready: boolean }): JSX.Element {
   const { width } = useParentSize(ref, { initialValues: { width: 0 } });
 
   if (!ready) {
-    return <div>Loading at {width}</div>;
+    return <div data-testid="loading">Loading at {width}</div>;
   }
 
-  return <div ref={ref}>{width}</div>;
+  return (
+    <div ref={ref} data-testid="width">
+      {width}
+    </div>
+  );
 }
 
 beforeEach(() => {
@@ -132,11 +136,11 @@ describe('useParentSize', () => {
   });
 
   it('should measure an element that an ancestor attaches the ref to', () => {
-    const { getByText } = render(<Parent />);
+    const { getByTestId } = render(<Parent />);
     act(() => {
       triggerResize(200, 100);
     });
-    expect(getByText('200')).toBeTruthy();
+    expect(getByTestId('width').textContent).toBe('200');
   });
 
   it('should observe the new element when the element is replaced', () => {
@@ -159,8 +163,8 @@ describe('useParentSize', () => {
   });
 
   it('should return the initial values while the ref is not attached to an element', () => {
-    const { getByText } = render(<Delayed ready={false} />);
-    expect(getByText('Loading at 0')).toBeTruthy();
+    const { getByTestId } = render(<Delayed ready={false} />);
+    expect(getByTestId('loading').textContent).toBe('Loading at 0');
     expect(observers).toHaveLength(0);
   });
 
@@ -171,22 +175,22 @@ describe('useParentSize', () => {
   });
 
   it('should observe again when a removed element renders again', () => {
-    const { rerender, getByText } = render(<Delayed ready />);
+    const { rerender, getByTestId } = render(<Delayed ready />);
     rerender(<Delayed ready={false} />);
     rerender(<Delayed ready />);
     act(() => {
       triggerResize(200, 100);
     });
     expect(observers).toHaveLength(2);
-    expect(getByText('200')).toBeTruthy();
+    expect(getByTestId('width').textContent).toBe('200');
   });
 
   it('should measure an element that renders after the first render', () => {
-    const { rerender, getByText } = render(<Delayed ready={false} />);
+    const { rerender, getByTestId } = render(<Delayed ready={false} />);
     rerender(<Delayed ready />);
     act(() => {
       triggerResize(200, 100);
     });
-    expect(getByText('200')).toBeTruthy();
+    expect(getByTestId('width').textContent).toBe('200');
   });
 });

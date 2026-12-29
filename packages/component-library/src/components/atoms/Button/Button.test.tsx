@@ -8,18 +8,18 @@ const wrap = (props: Partial<ButtonProps> = {}) => render(<Button {...{ children
 
 describe('Button', () => {
   it('should render a button and text', () => {
-    const { getByText } = wrap();
+    const { getByTestId } = wrap({ dataSelector: 'button' });
 
-    const button = getByText('Click Me!').parentElement as HTMLButtonElement;
+    const button = getByTestId('button') as HTMLButtonElement;
 
     expect(button.type).toBe('button');
   });
 
   it('should assign a click handler', () => {
     const onClick = vi.fn();
-    const { getByText } = wrap({ onClick });
+    const { getByTestId } = wrap({ onClick, dataSelector: 'button' });
 
-    fireEvent.click(getByText('Click Me!'));
+    fireEvent.click(getByTestId('button'));
 
     expect(onClick).toHaveBeenCalledTimes(1);
   });

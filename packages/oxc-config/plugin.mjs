@@ -37,6 +37,30 @@ export default {
       "CallExpression[callee.object.name='vi'][callee.property.name=/^(mock|doMock)$/]",
       'Do not mock modules. Run the real code and fake only the boundary, such as the network or a browser global.',
     ),
+    'no-text-queries': selectorRule(
+      'CallExpression[callee.name=/^(get|query|find)(All)?ByText$/], CallExpression[callee.property.name=/^(get|query|find)(All)?ByText$/]',
+      'Do not find an element by its text: the test breaks when the wording changes. Use getByTestId.',
+    ),
+    'no-fire-event': selectorRule(
+      "CallExpression[callee.name='fireEvent'], CallExpression[callee.object.name='fireEvent']",
+      'Do not use fireEvent. Use userEvent, which acts as a user does.',
+    ),
+    'no-callback-called': selectorRule(
+      'CallExpression[callee.property.name=/^(toHaveBeen(Called|LastCalled|NthCalled)|toBeCalled)/]',
+      'Do not assert that a callback was called. Assert on what the user sees.',
+    ),
+    'no-wait-timeout': selectorRule(
+      ':matches(CallExpression[callee.name=/^(waitFor|find(All)?By)/], CallExpression[callee.property.name=/^(waitFor|find(All)?By)/]) > ObjectExpression > Property[key.name="timeout"]',
+      'Do not set a wait timeout. Find out why the element is late.',
+    ),
+    'no-aria-state-assert': selectorRule(
+      'CallExpression[callee.property.name=/^(toHaveAttribute|getAttribute)$/][arguments.0.value=/^aria-/]',
+      'Do not assert on an aria attribute. Query by role with its state, such as getByRole("tab", { selected: true }).',
+    ),
+    'no-translated-role-name': selectorRule(
+      ':matches(CallExpression[callee.name=/^(get|query|find)(All)?ByRole$/], CallExpression[callee.property.name=/^(get|query|find)(All)?ByRole$/]) > ObjectExpression > Property[key.name="name"]:matches([value.type="Literal"], [value.type="TemplateLiteral"])',
+      'Do not find a role by its name: the test breaks when the wording changes. Use getByTestId.',
+    ),
     'no-test-code-imports': selectorRule(
       String.raw`:matches(ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration)[source.value=/^(@storybook\/|storybook\/|msw(\/|$)|vitest$|@testing-library\/)/]`,
       'App code must not import test or story packages. Move the helper to a .test or .stories file, __mocks__ or .storybook.',
