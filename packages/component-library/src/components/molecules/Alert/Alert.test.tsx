@@ -9,21 +9,21 @@ const wrap = (props: AlertProps) => render(<Alert {...props} />);
 describe('<Alert />', () => {
   describe('success', () => {
     it('renders a success Alert', () => {
-      const { getByText, getByRole } = wrap({ type: 'success', bannerHeading: 'bannerHeading', children: 'test' });
+      const { getByRole } = wrap({ type: 'success', bannerHeading: 'bannerHeading', children: 'test' });
 
       expect(getByRole('alert')).toBeTruthy();
-      expect(getByText('Success').tagName.toLowerCase()).toBe('h2');
-      expect(getByText('bannerHeading').tagName.toLowerCase()).toBe('p');
+      expect(getByRole('heading', { level: 2 }).textContent).toBe('Success');
+      expect(getByRole('alert').querySelector('p')?.textContent).toBe('bannerHeading');
     });
   });
 
   describe('error', () => {
     it('renders a error Alert', () => {
-      const { getByText, getByRole } = wrap({ type: 'error', bannerHeading: 'bannerHeading', children: 'test' });
+      const { getByRole } = wrap({ type: 'error', bannerHeading: 'bannerHeading', children: 'test' });
 
       expect(getByRole('alert')).toBeTruthy();
-      expect(getByText('Error').tagName.toLowerCase()).toBe('h2');
-      expect(getByText('bannerHeading').tagName.toLowerCase()).toBe('p');
+      expect(getByRole('heading', { level: 2 }).textContent).toBe('Error');
+      expect(getByRole('alert').querySelector('p')?.textContent).toBe('bannerHeading');
     });
   });
 });

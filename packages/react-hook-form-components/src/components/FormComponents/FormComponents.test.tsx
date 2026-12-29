@@ -3,7 +3,7 @@ import type { RenderResult } from '@testing-library/react';
 import { render } from '@testing-library/react';
 import { useRef } from 'react';
 import { useForm } from 'react-hook-form';
-import { describe, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import type { FormProps } from './FormComponents';
 import { Input } from './FormComponents';
@@ -30,8 +30,8 @@ const wrap = (props?: FormProps<typeof FormInput>): RenderResult => {
 
 describe('Form Components', () => {
   it('should wrap component with label', () => {
-    const { getByText } = wrap();
+    const { getByTestId } = wrap();
 
-    getByText('label');
+    expect(getByTestId('form-control-label').textContent).toBe('label');
   });
 });

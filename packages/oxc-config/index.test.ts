@@ -25,6 +25,21 @@ const moduleMockSource = [
   '',
 ].join('\n');
 
+const queriesSource = [
+  "screen.getByText('Save');",
+  "screen.queryAllByText('Save');",
+  "screen.getByTestId('save');",
+  'fireEvent.click(button);',
+  'expect(onSave).toHaveBeenCalledWith(1);',
+  'await waitFor(() => button, { timeout: 5000 });',
+  "await screen.findByRole('button', {}, { timeout: 5000 });",
+  "expect(tab).toHaveAttribute('aria-selected', 'true');",
+  "expect(tab).toHaveAttribute('data-state', 'open');",
+  "screen.getByRole('button', { name: 'Save' });",
+  "screen.getByRole('button');",
+  '',
+].join('\n');
+
 const nestedConditionalSource =
   'export const pick = (first: boolean, second: boolean): number => (first ? (second ? 1 : 2) : 3);\n';
 
@@ -45,6 +60,8 @@ const sources = {
   'timer.test.ts': testImportSource,
   'timer.stories.tsx': testImportSource,
   'thing.test.ts': moduleMockSource,
+  'queries.test.ts': queriesSource,
+  'queries.ts': queriesSource,
   'pick.ts': nestedConditionalSource,
   'pick.test.ts': nestedConditionalSource,
   'pick.stories.tsx': nestedConditionalSource,
@@ -104,6 +121,23 @@ describe('@cutting/oxc-config/eslint', () => {
       .map((diagnostic) => diagnostic.labels[0].span.line);
 
     expect(mockLines).toEqual([1, 2]);
+  });
+
+  it.each([
+    ['cutting(no-text-queries)', [1, 2]],
+    ['cutting(no-fire-event)', [4]],
+    ['cutting(no-callback-called)', [5]],
+    ['cutting(no-wait-timeout)', [6, 7]],
+    ['cutting(no-aria-state-assert)', [8]],
+    ['cutting(no-translated-role-name)', [10]],
+  ])('reports %s in a test file only', (code, lines) => {
+    const reportedLines = diagnosticsFor('queries.test.ts')
+      .filter((diagnostic) => diagnostic.code === code)
+      .map((diagnostic) => diagnostic.labels[0].span.line)
+      .sort((first, second) => first - second);
+
+    expect(reportedLines).toEqual(lines);
+    expect(lintCodes('queries.ts')).not.toContain(code);
   });
 
   it('reports a test package import in app code only', () => {

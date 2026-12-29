@@ -125,6 +125,12 @@ export default {
       rules: {
         'cutting/no-browser-storage': 'error',
         'cutting/no-vi-mock': 'error',
+        'cutting/no-text-queries': 'error',
+        'cutting/no-fire-event': 'error',
+        'cutting/no-callback-called': 'error',
+        'cutting/no-wait-timeout': 'error',
+        'cutting/no-aria-state-assert': 'error',
+        'cutting/no-translated-role-name': 'error',
       },
     },
     {
