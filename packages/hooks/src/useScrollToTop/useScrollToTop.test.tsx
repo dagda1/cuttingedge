@@ -1,4 +1,5 @@
 import { render } from '@testing-library/react';
+import { useRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useScrollToTop } from './useScrollToTop';
@@ -12,34 +13,33 @@ describe('useScrollToTop', () => {
     vi.clearAllMocks();
     vi.resetAllMocks();
     vi.clearAllTimers();
+    vi.unstubAllGlobals();
   });
 
   it('should scroll to top on a new page', () => {
-    const focus = vi.fn();
-    const scrollTo = vi.fn();
+    let scrollPosition = [100, 100];
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const ref: any = {
-      current: {
-        focus,
-      },
-    };
-
-    Object.defineProperty(window, 'scrollTo', {
-      value: () => scrollTo(),
-      writable: true,
+    vi.stubGlobal('scrollTo', (left: number, top: number) => {
+      scrollPosition = [left, top];
     });
 
     function Comp(): JSX.Element {
+      const ref = useRef<HTMLHeadingElement>(null);
+
       useScrollToTop({ ref });
-      return <h1>Foo</h1>;
+
+      return (
+        <h1 ref={ref} tabIndex={-1} data-testid="heading">
+          Foo
+        </h1>
+      );
     }
 
-    render(<Comp />);
+    const { getByTestId } = render(<Comp />);
 
     vi.runAllTimers();
 
-    expect(scrollTo).toHaveBeenCalled();
-    expect(focus).toHaveBeenCalled();
+    expect(scrollPosition).toEqual([0, 0]);
+    expect(document.activeElement).toBe(getByTestId('heading'));
   });
 });

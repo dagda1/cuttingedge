@@ -7,50 +7,53 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 describe('useInterval()', () => {
   afterEach(() => {
-    vi.clearAllMocks();
+    vi.useRealTimers();
   });
 
   it('should fire the callback function (1)', async () => {
     const timeout = 500;
-    const callback = vi.fn();
-    renderHook(() => useInterval(callback, timeout));
+    const counter = createCounter();
+    renderHook(() => useInterval(counter.increment, timeout));
     await sleep(timeout);
-    expect(callback).toHaveBeenCalledTimes(1);
+    expect(counter.count()).toBe(1);
   });
 
   it('should fire the callback function (2)', async () => {
     const timeout = 500;
     const earlyTimeout = 400;
-    const callback = vi.fn();
-    renderHook(() => useInterval(callback, timeout));
+    const counter = createCounter();
+    renderHook(() => useInterval(counter.increment, timeout));
     await sleep(earlyTimeout);
-    expect(callback).not.toHaveBeenCalled();
+    expect(counter.count()).toBe(0);
   });
 
-  it('should call set interval on start', () => {
+  it('should fire the callback function on every interval', () => {
     const timeout = 1200;
-    mockSetInterval();
-    const callback = vi.fn();
-    renderHook(() => useInterval(callback, timeout));
-    expect(setInterval).toHaveBeenCalledTimes(1);
-    expect(setInterval).toHaveBeenCalledWith(expect.any(Function), timeout);
+    vi.useFakeTimers();
+    const counter = createCounter();
+    renderHook(() => useInterval(counter.increment, timeout));
+    vi.advanceTimersByTime(timeout * 3);
+    expect(counter.count()).toBe(3);
   });
 
-  it('should call clearTimeout on unmount', () => {
-    mockClearInterval();
-    const callback = vi.fn();
-    const { unmount } = renderHook(() => useInterval(callback, 1200));
+  it('should stop firing the callback function on unmount', () => {
+    const timeout = 1200;
+    vi.useFakeTimers();
+    const counter = createCounter();
+    const { unmount } = renderHook(() => useInterval(counter.increment, timeout));
     unmount();
-    expect(clearInterval).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(timeout * 3);
+    expect(counter.count()).toBe(0);
   });
 });
 
-function mockSetInterval() {
-  vi.useFakeTimers();
-  vi.spyOn(global, 'setInterval');
-}
+function createCounter() {
+  let calls = 0;
 
-function mockClearInterval() {
-  vi.useFakeTimers();
-  vi.spyOn(global, 'clearInterval');
+  return {
+    increment: (): void => {
+      calls += 1;
+    },
+    count: (): number => calls,
+  };
 }
