@@ -1,10 +1,22 @@
-import { fireEvent, render } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { render } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
+import { describe, expect, it } from 'vitest';
 
 import type { ButtonProps } from './Button';
 import { Button } from './Button';
 
 const wrap = (props: Partial<ButtonProps> = {}) => render(<Button {...{ children: 'Click Me!', ...props }} />);
+
+function ClickCounter(): JSX.Element {
+  const [clicks, setClicks] = useState(0);
+
+  return (
+    <Button dataSelector="button" onClick={() => setClicks(clicks + 1)}>
+      {clicks}
+    </Button>
+  );
+}
 
 describe('Button', () => {
   it('should render a button and text', () => {
@@ -15,13 +27,13 @@ describe('Button', () => {
     expect(button.type).toBe('button');
   });
 
-  it('should assign a click handler', () => {
-    const onClick = vi.fn();
-    const { getByTestId } = wrap({ onClick, dataSelector: 'button' });
+  it('should assign a click handler', async () => {
+    const user = userEvent.setup();
+    const { getByTestId } = render(<ClickCounter />);
 
-    fireEvent.click(getByTestId('button'));
+    await user.click(getByTestId('button'));
 
-    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(getByTestId('button').textContent).toBe('1');
   });
 
   it('should add a data-testid', () => {
@@ -33,13 +45,16 @@ describe('Button', () => {
   });
 
   it('should add aria-label and aria-labelledby attributes', () => {
-    const { getByLabelText } = wrap({
-      ariaLabel: 'label',
-      ariaLabelledBy: 'labelled by',
-    });
+    const { getByLabelText } = render(
+      <>
+        <span id="heading">Heading</span>
+        <Button ariaLabel="label" ariaLabelledBy="heading">
+          Click Me!
+        </Button>
+      </>,
+    );
 
-    const button = getByLabelText('label') as HTMLButtonElement;
-
-    expect(button.getAttribute('aria-labelledby')).toBe('labelled by');
+    expect(getByLabelText('label').tagName).toBe('BUTTON');
+    expect(getByLabelText('Heading').tagName).toBe('BUTTON');
   });
 });

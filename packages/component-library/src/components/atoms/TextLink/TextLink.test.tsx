@@ -21,13 +21,15 @@ describe('<TextLink />', () => {
 
   it('should add aria-label and aria-labelledby attributes', () => {
     const { getByLabelText } = render(
-      <TextLink external ariaLabel="label" ariaLabelledBy="labelled by" href="http://blah.com/">
-        Blah
-      </TextLink>,
+      <>
+        <span id="heading">Heading</span>
+        <TextLink external ariaLabel="label" ariaLabelledBy="heading" href="http://blah.com/">
+          Blah
+        </TextLink>
+      </>,
     );
 
-    const button = getByLabelText('label') as HTMLAnchorElement;
-
-    expect(button.getAttribute('aria-labelledby')).toBe('labelled by');
+    expect(getByLabelText('label').tagName).toBe('A');
+    expect(getByLabelText('Heading').tagName).toBe('A');
   });
 });

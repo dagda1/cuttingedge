@@ -1,9 +1,22 @@
-import { fireEvent, render } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { render } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
+import { describe, expect, it } from 'vitest';
 
 import { Input } from './Input';
 
 const wrap = (props = {}) => render(<Input {...props} />);
+
+function LastKey(): JSX.Element {
+  const [lastKey, setLastKey] = useState('');
+
+  return (
+    <>
+      <Input data-testid="input" onKeyDown={(event) => setLastKey(event.key)} />
+      <output data-testid="last-key">{lastKey}</output>
+    </>
+  );
+}
 
 describe('<Input />', () => {
   it('renders text input by default', () => {
@@ -12,13 +25,12 @@ describe('<Input />', () => {
     expect(container.querySelector('input[type="text"]')).toBeTruthy();
   });
 
-  it('should handle keyDown', () => {
-    const onKeyDown = vi.fn();
-    const { container } = wrap({ onKeyDown });
-    const input = container.querySelector('input[type="text"]') as HTMLInputElement;
+  it('should handle keyDown', async () => {
+    const user = userEvent.setup();
+    const { getByTestId } = render(<LastKey />);
 
-    fireEvent.keyDown(input, { key: 'Enter', code: 13, charCode: 13 });
+    await user.type(getByTestId('input'), '{Enter}');
 
-    expect(onKeyDown).toHaveBeenCalled();
+    expect(getByTestId('last-key').textContent).toBe('Enter');
   });
 });

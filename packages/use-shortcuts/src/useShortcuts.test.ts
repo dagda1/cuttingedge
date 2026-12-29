@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { renderHook } from '@testing-library/react';
 import mousetrap from 'mousetrap';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 import { KeyCode } from './types/keycodes';
 import type { ShortcutHandler } from './types/types';
@@ -65,9 +65,12 @@ describe('useShortcuts', () => {
 
     const input = document.querySelector('input') as HTMLInputElement;
 
-    const fn = vi.fn();
+    const actions: string[] = [];
+    const recordAction: ShortcutHandler<any> = (action) => {
+      actions.push(action.type);
+    };
 
-    const props = { shortcutMap, handler: fn, ref: { current: null } };
+    const props = { shortcutMap, handler: recordAction, ref: { current: null } };
 
     renderHook((p) => useShortcuts(p), {
       initialProps: { ...props, ref: { current: input } },
@@ -82,7 +85,7 @@ describe('useShortcuts', () => {
 
     input.dispatchEvent(event);
 
-    expect(fn).toBeCalled();
+    expect(actions).toEqual(['DO_SOMETHING']);
   });
 
   it('should create combination and sequence shortcuts', () => {

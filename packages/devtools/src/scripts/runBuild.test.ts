@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { logger } from './logger';
 import { runBuild } from './runBuild';
 
 function stubProcessExit() {
@@ -9,29 +8,38 @@ function stubProcessExit() {
   });
 }
 
+function captureConsoleLog(): string[] {
+  const lines: string[] = [];
+
+  vi.spyOn(console, 'log').mockImplementation((line = '') => {
+    lines.push(String(line));
+  });
+
+  return lines;
+}
+
 describe('runBuild', () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
   it('logs that the build finished and does not exit', async () => {
-    const exit = stubProcessExit();
-    const done = vi.spyOn(logger, 'done');
+    stubProcessExit();
+    const lines = captureConsoleLog();
 
-    await runBuild('rolldown', () => Promise.resolve());
+    await expect(runBuild('rolldown', () => Promise.resolve())).resolves.toBeUndefined();
 
-    expect(done).toHaveBeenCalledWith('finished building');
-    expect(exit).not.toHaveBeenCalled();
+    expect(lines.join('\n')).toContain('finished building');
   });
 
   it('logs which build failed, logs the error and exits with code 1', async () => {
     stubProcessExit();
-    const logError = vi.spyOn(logger, 'error');
+    const lines = captureConsoleLog();
     const failure = new Error('entry file not found');
 
     await expect(runBuild('rolldown', () => Promise.reject(failure))).rejects.toThrow('process.exit 1');
 
-    expect(logError).toHaveBeenCalledWith('rolldown build failed');
-    expect(logError).toHaveBeenCalledWith(failure);
+    expect(lines.join('\n')).toContain('rolldown build failed');
+    expect(lines.join('\n')).toContain('entry file not found');
   });
 });

@@ -3,15 +3,25 @@ import type { RefObject } from 'react';
 import { useRef } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { ResizeObserverContentRect } from './types';
 import { useParentSize } from './useParentSize';
 
 const observers: ResizeObserverStub[] = [];
 let notifyResize: ResizeObserverCallback;
 
 class ResizeObserverStub implements ResizeObserver {
-  observe = vi.fn();
-  unobserve = vi.fn();
-  disconnect = vi.fn();
+  observed: Element[] = [];
+  disconnected = false;
+
+  observe = (element: Element): void => {
+    this.observed.push(element);
+  };
+
+  unobserve = (): void => undefined;
+
+  disconnect = (): void => {
+    this.disconnected = true;
+  };
 
   constructor(callback: ResizeObserverCallback) {
     notifyResize = callback;
@@ -115,12 +125,15 @@ describe('useParentSize', () => {
 
   it('should call the callback option', () => {
     const ref = attachedRef();
-    const callback = vi.fn();
+    const sizes: ResizeObserverContentRect[] = [];
+    const callback = (size: ResizeObserverContentRect): void => {
+      sizes.push(size);
+    };
     renderHook(() => useParentSize(ref, { callback, maxDifference: -1, debounceDelay: 0 }));
     act(() => {
       triggerResize(200, 200);
     });
-    expect(callback).toHaveBeenCalledTimes(1);
+    expect(sizes).toHaveLength(1);
   });
 
   it('should keep one ResizeObserver across resizes', () => {
@@ -147,8 +160,8 @@ describe('useParentSize', () => {
     const { rerender, getByTestId } = render(<Replaceable elementKey="first" />);
     rerender(<Replaceable elementKey="second" />);
     expect(observers).toHaveLength(2);
-    expect(observers[0].disconnect).toHaveBeenCalledTimes(1);
-    expect(observers[1].observe).toHaveBeenCalledWith(getByTestId('second'));
+    expect(observers[0].disconnected).toBe(true);
+    expect(observers[1].observed).toEqual([getByTestId('second')]);
   });
 
   it('should not share a measured size with another hook instance', () => {
@@ -171,7 +184,7 @@ describe('useParentSize', () => {
   it('should stop observing when the element is removed', () => {
     const { rerender } = render(<Delayed ready />);
     rerender(<Delayed ready={false} />);
-    expect(observers[0].disconnect).toHaveBeenCalledTimes(1);
+    expect(observers[0].disconnected).toBe(true);
   });
 
   it('should observe again when a removed element renders again', () => {
