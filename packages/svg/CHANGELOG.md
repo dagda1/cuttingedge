@@ -1,5 +1,12 @@
 # @cutting/svg
 
+## 4.71.1
+
+### Patch Changes
+
+- Updated dependencies [b056822]
+  - @cutting/use-get-parent-size@2.18.1
+
 ## 4.71.0
 
 ### Minor Changes
