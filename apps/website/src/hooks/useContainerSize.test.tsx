@@ -1,25 +1,8 @@
+import { resizeTo } from '@cutting/use-get-parent-size/testing';
 import { act, render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { useContainerSize } from './useContainerSize';
-
-let notifyResize: ResizeObserverCallback;
-
-class ResizeObserverStub implements ResizeObserver {
-  observe = vi.fn();
-  unobserve = vi.fn();
-  disconnect = vi.fn();
-
-  constructor(callback: ResizeObserverCallback) {
-    notifyResize = callback;
-  }
-}
-
-function resizeTo(width: number, height: number): void {
-  const entry = { contentRect: new DOMRectReadOnly(0, 0, width, height) } as ResizeObserverEntry;
-
-  notifyResize([entry], new ResizeObserverStub(notifyResize));
-}
 
 function Container(): JSX.Element {
   const { containerRef, width, height } = useContainerSize({ debounceDelay: 0 });
@@ -32,10 +15,6 @@ function Container(): JSX.Element {
 }
 
 describe('useContainerSize', () => {
-  beforeEach(() => {
-    vi.stubGlobal('ResizeObserver', ResizeObserverStub);
-  });
-
   it('starts at zero width and height', () => {
     render(<Container />);
 

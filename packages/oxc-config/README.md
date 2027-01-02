@@ -77,7 +77,8 @@ Oxlint obeys `oxlint-disable` and `eslint-disable` comments:
 - The `eslint-plugin-sonarjs` recommended rules, without `sonarjs/max-lines`, `sonarjs/no-nested-template-literals` and `sonarjs/no-commented-code`. Oxlint's built-in rule replaces each sonar rule that has one. These rules are off in `*.test.ts`, `*.test.tsx`, `*.stories.tsx` and `__mocks__`.
 - `max-lines`: a `*.ts` or `*.tsx` file has at most 200 lines, not counting blank lines and comments. The rule is off in `*.test.ts`, `*.test.tsx`, `*.stories.tsx` and `__mocks__`.
 - `cutting/no-browser-storage`: no `localStorage` or `sessionStorage` in `*.test.ts` and `*.test.tsx`.
-- `cutting/no-vi-mock`: no `vi.mock` or `vi.doMock` in `*.test.ts` and `*.test.tsx`. `vi.fn`, `vi.spyOn` and `vi.stubGlobal` are allowed.
+- `cutting/no-vi-mock`: no `vi.mock` or `vi.doMock` in `*.test.ts` and `*.test.tsx`. `vi.fn` and `vi.spyOn` are allowed.
+- `cutting/no-stub-global`: no `vi.stubGlobal` in `*.test.ts` and `*.test.tsx`. A stub for a browser API that jsdom lacks goes in the test setup file.
 - `cutting/no-text-queries`: no `getByText`, `queryByText`, `findByText` or their `AllBy` forms in `*.test.ts` and `*.test.tsx`. Use `getByTestId`.
 - `cutting/no-fire-event`: no `fireEvent` in `*.test.ts` and `*.test.tsx`. Use `userEvent`.
 - `cutting/no-callback-called`: no `toHaveBeenCalled`, `toHaveBeenCalledWith` or the other "was it called" matchers in `*.test.ts` and `*.test.tsx`.

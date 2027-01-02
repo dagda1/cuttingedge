@@ -125,6 +125,7 @@ export default {
       rules: {
         'cutting/no-browser-storage': 'error',
         'cutting/no-vi-mock': 'error',
+        'cutting/no-stub-global': 'error',
         'cutting/no-text-queries': 'error',
         'cutting/no-fire-event': 'error',
         'cutting/no-callback-called': 'error',

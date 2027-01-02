@@ -5,7 +5,9 @@
   "module": "dist/esm/index.js",
   "type": "module",
   "types": "dist/esm/index.d.ts",
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/esm/testing.js"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/dagda1/cuttingedge.git"
@@ -18,7 +20,7 @@
     "start": "pnpm vite --host --port 9000  -l=info  --clearScreen=false",
     "test": "NODE_ENV=test vitest",
     "lint": "oxlint ./src --fix && oxfmt ./src",
-    "build": "NODE_ENV=production devtools rolldown"
+    "build": "NODE_ENV=production devtools rolldown && NODE_ENV=production devtools rolldown --input-file src/testing.ts"
   },
   "dependencies": {
     "@cutting/assert": "workspace:*"
@@ -54,7 +56,13 @@
     "resize-observer"
   ],
   "exports": {
-    "types": "./dist/esm/index.d.ts",
-    "import": "./dist/esm/index.js"
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js"
+    },
+    "./testing": {
+      "types": "./dist/esm/testing.d.ts",
+      "import": "./dist/esm/testing.js"
+    }
   }
 }
