@@ -35,7 +35,11 @@ export default {
     ),
     'no-vi-mock': selectorRule(
       "CallExpression[callee.object.name='vi'][callee.property.name=/^(mock|doMock)$/]",
-      'Do not mock modules. Run the real code and fake only the boundary, such as the network or a browser global.',
+      'Do not mock modules. Run the real code.',
+    ),
+    'no-stub-global': selectorRule(
+      "CallExpression[callee.object.name='vi'][callee.property.name='stubGlobal']",
+      'Do not replace a global in a test, fetch included. Stub a browser API that jsdom lacks once, in the test setup file.',
     ),
     'no-text-queries': selectorRule(
       'CallExpression[callee.name=/^(get|query|find)(All)?ByText$/], CallExpression[callee.property.name=/^(get|query|find)(All)?ByText$/]',

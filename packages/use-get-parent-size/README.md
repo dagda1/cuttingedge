@@ -135,33 +135,12 @@ const Pipeline = () => {
 
 ## Testing
 
-jsdom has no `ResizeObserver`. Replace the global with a stub, render the component, send a size, and assert on the DOM. `vi.mock` is not necessary.
+jsdom has no `ResizeObserver`. Import `resizeTo` from `@cutting/use-get-parent-size/testing`: the import installs a stub, and `resizeTo` sends a size to the hook. Render the component, send a size, and assert on the DOM. `vi.mock` and `vi.stubGlobal` are not necessary.
 
 ```tsx
+import { resizeTo } from '@cutting/use-get-parent-size/testing';
 import { act, render, screen } from '@testing-library/react';
-import { beforeEach, expect, it, vi } from 'vitest';
-
-let notifyResize: ResizeObserverCallback;
-
-class ResizeObserverStub implements ResizeObserver {
-  observe = vi.fn();
-  unobserve = vi.fn();
-  disconnect = vi.fn();
-
-  constructor(callback: ResizeObserverCallback) {
-    notifyResize = callback;
-  }
-}
-
-function resizeTo(width: number, height: number): void {
-  const entry = { contentRect: new DOMRectReadOnly(0, 0, width, height) } as ResizeObserverEntry;
-
-  notifyResize([entry], new ResizeObserverStub(notifyResize));
-}
-
-beforeEach(() => {
-  vi.stubGlobal('ResizeObserver', ResizeObserverStub);
-});
+import { expect, it } from 'vitest';
 
 it('draws at the measured size', () => {
   render(<Chart />);
@@ -176,18 +155,3 @@ it('draws at the measured size', () => {
 - While the component does not attach the `ref` to an element, the hook returns `initialValues`.
 - The hook delivers the first resize immediately. For a second resize in the same test, call `vi.useFakeTimers()` and advance the timers by `debounceDelay`.
 - A resize of `maxDifference` or less in both `width` and `height` is ignored.
-
-### With `isolate: false`
-
-Test files in one worker share globals, so a stub from one file stays for the next file. Set `unstubGlobals: true` in the Vitest config. Vitest then restores the globals before each test.
-
-```ts
-export default defineConfig({
-  test: {
-    isolate: false,
-    unstubGlobals: true,
-  },
-});
-```
-
-Keep the `vi.stubGlobal` call in `beforeEach`, so each test installs its own stub.

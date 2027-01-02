@@ -13,15 +13,10 @@ describe('useScrollToTop', () => {
     vi.clearAllMocks();
     vi.resetAllMocks();
     vi.clearAllTimers();
-    vi.unstubAllGlobals();
   });
 
   it('should scroll to top on a new page', () => {
-    let scrollPosition = [100, 100];
-
-    vi.stubGlobal('scrollTo', (left: number, top: number) => {
-      scrollPosition = [left, top];
-    });
+    window.scrollTo(100, 100);
 
     function Comp(): JSX.Element {
       const ref = useRef<HTMLHeadingElement>(null);
@@ -39,7 +34,7 @@ describe('useScrollToTop', () => {
 
     vi.runAllTimers();
 
-    expect(scrollPosition).toEqual([0, 0]);
+    expect([window.scrollX, window.scrollY]).toEqual([0, 0]);
     expect(document.activeElement).toBe(getByTestId('heading'));
   });
 });

@@ -37,6 +37,7 @@ const queriesSource = [
   "expect(tab).toHaveAttribute('data-state', 'open');",
   "screen.getByRole('button', { name: 'Save' });",
   "screen.getByRole('button');",
+  "vi.stubGlobal('fetch', vi.fn());",
   '',
 ].join('\n');
 
@@ -130,6 +131,7 @@ describe('@cutting/oxc-config/eslint', () => {
     ['cutting(no-wait-timeout)', [6, 7]],
     ['cutting(no-aria-state-assert)', [8]],
     ['cutting(no-translated-role-name)', [10]],
+    ['cutting(no-stub-global)', [12]],
   ])('reports %s in a test file only', (code, lines) => {
     const reportedLines = diagnosticsFor('queries.test.ts')
       .filter((diagnostic) => diagnostic.code === code)
