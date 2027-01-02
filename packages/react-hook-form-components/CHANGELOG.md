@@ -1,5 +1,11 @@
 # @cutting/react-hook-form-components
 
+## 0.21.2
+
+### Patch Changes
+
+- @cutting/component-library@5.59.2
+
 ## 0.21.1
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @cutting/component-library
 
+## 5.59.2
+
+### Patch Changes
+
+- Updated dependencies [bb27488]
+  - @cutting/hooks@4.72.0
+
 ## 5.59.1
 
 ### Patch Changes
