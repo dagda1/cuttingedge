@@ -28,7 +28,7 @@
     "serpapi": "^2.2.1"
   },
   "devDependencies": {
-    "tsx": "^4.23.16"
+    "tsx": "^4.23.18"
   },
   "volta": {
     "extends": "../../package.json"
