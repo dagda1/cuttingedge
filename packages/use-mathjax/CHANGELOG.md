@@ -1,5 +1,12 @@
 # @cutting/use-mathjax
 
+## 4.65.1
+
+### Patch Changes
+
+- Updated dependencies [bb27488]
+  - @cutting/hooks@4.72.0
+
 ## 4.65.0
 
 ### Minor Changes

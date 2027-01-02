@@ -1,5 +1,11 @@
 # @cutting/eslint-config
 
+## 1.5.0
+
+### Minor Changes
+
+- bb27488: Add `cutting/no-stub-global`, which bans `vi.stubGlobal` in test files. Add `@cutting/use-get-parent-size/testing`, a `ResizeObserver` stub with `resizeTo` for tests. The `@cutting/devtools` test setup file now implements `window.scrollTo`.
+
 ## 1.4.0
 
 ### Minor Changes
