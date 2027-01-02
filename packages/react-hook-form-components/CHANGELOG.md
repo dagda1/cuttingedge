@@ -1,5 +1,13 @@
 # @cutting/react-hook-form-components
 
+## 0.21.1
+
+### Patch Changes
+
+- b056822: Add six rules for test files: `no-text-queries`, `no-fire-event`, `no-callback-called`, `no-wait-timeout`, `no-aria-state-assert` and `no-translated-role-name`. Update oxlint to 1.100.0, oxfmt to 0.85.0 and eslint-plugin-storybook to 11.1.2.
+- Updated dependencies [b056822]
+  - @cutting/component-library@5.59.1
+
 ## 0.21.0
 
 ### Minor Changes
